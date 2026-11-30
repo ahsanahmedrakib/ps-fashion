@@ -12,8 +12,9 @@ class PageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('PS Fashion Avenue BD');
-        $response->assertSee('Knitwear & Jersey');
-        $response->assertSee('Product portfolio');
+        $response->assertSee('Apparel sourcing');
+        $response->assertSee('Product gallery');
+        $response->assertSee('Our services');
     }
 
     public function test_about_page_is_displayed(): void
@@ -21,9 +22,37 @@ class PageTest extends TestCase
         $response = $this->get(route('about'));
 
         $response->assertOk();
-        $response->assertSee('About PS Fashion');
-        $response->assertSee('Our services include');
-        $response->assertSee('Certifications');
+        $response->assertSee('About PS Fashion Avenue BD');
+        $response->assertSee('Explore about us');
+        $response->assertSee('Our vision');
+        $response->assertSee('Our management');
+    }
+
+    public function test_about_subpages_are_displayed(): void
+    {
+        $pages = [
+            'about.profile' => 'Company Profile',
+            'about.vision' => 'Vision',
+            'about.message' => 'MD\'s Message',
+            'about.management' => 'Our Management',
+            'about.sister-concern' => 'Sister Concern',
+            'about.video' => 'Video',
+        ];
+
+        foreach ($pages as $route => $heading) {
+            $this->get(route($route))
+                ->assertOk()
+                ->assertSee($heading);
+        }
+    }
+
+    public function test_services_page_is_displayed(): void
+    {
+        $response = $this->get(route('services'));
+
+        $response->assertOk();
+        $response->assertSee('Our services');
+        $response->assertSee('Apparel Sourcing');
     }
 
     public function test_products_page_lists_every_product_category(): void
@@ -35,6 +64,58 @@ class PageTest extends TestCase
         foreach (config('site.products') as $product) {
             $response->assertSee($product['name']);
         }
+    }
+
+    public function test_every_product_category_has_its_own_page(): void
+    {
+        foreach (config('site.products') as $product) {
+            $this->get(route('products.show', $product['slug']))
+                ->assertOk()
+                ->assertSee($product['name'])
+                ->assertSee($product['summary'])
+                ->assertSee($product['specs'][0]['value']);
+        }
+    }
+
+    public function test_unknown_product_category_returns_not_found(): void
+    {
+        $this->get(route('products.show', 'not-a-category'))->assertNotFound();
+    }
+
+    public function test_quality_page_is_displayed(): void
+    {
+        $response = $this->get(route('quality'));
+
+        $response->assertOk();
+        $response->assertSee('Quality assurance');
+        $response->assertSee('The QC workflow');
+    }
+
+    public function test_compliance_page_is_displayed(): void
+    {
+        $response = $this->get(route('compliance'));
+
+        $response->assertOk();
+        $response->assertSee('Compliance');
+        $response->assertSee('Audit framework');
+    }
+
+    public function test_innovation_page_is_displayed(): void
+    {
+        $response = $this->get(route('innovation'));
+
+        $response->assertOk();
+        $response->assertSee('Innovation');
+        $response->assertSee('What we explore');
+    }
+
+    public function test_career_page_is_displayed(): void
+    {
+        $response = $this->get(route('career'));
+
+        $response->assertOk();
+        $response->assertSee('Career');
+        $response->assertSee('Current opportunities');
     }
 
     public function test_sustainability_page_is_displayed(): void

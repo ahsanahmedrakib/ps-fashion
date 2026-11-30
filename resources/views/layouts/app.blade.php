@@ -7,7 +7,7 @@
 
         <title>@yield('title', config('site.name').' | '.config('site.tagline'))</title>
         <meta name="description" content="@yield('meta_description', config('site.description'))">
-        <meta name="theme-color" content="#071a38">
+        <meta name="theme-color" content="#071322">
 
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="{{ config('site.name') }}">
@@ -21,7 +21,7 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -31,10 +31,10 @@
 
         @stack('head')
     </head>
-    <body class="bg-white text-slate-600 antialiased">
+    <body class="bg-cream text-slate-600 antialiased">
         <div id="scroll-progress" aria-hidden="true"></div>
 
-        <a href="#main-content" class="skip-link rounded-full bg-brand-700 px-5 py-3 text-sm font-semibold text-white shadow-soft">
+        <a href="#main-content" class="skip-link rounded-full bg-brand-800 px-5 py-3 text-sm font-semibold text-white shadow-soft">
             Skip to content
         </a>
 
@@ -60,7 +60,7 @@
             id="back-to-top"
             type="button"
             aria-label="Back to top"
-            class="fixed right-5 bottom-21 z-40 grid h-11 w-11 place-items-center rounded-full bg-brand-700 text-white shadow-soft transition hover:bg-brand-800 sm:right-8 sm:bottom-24"
+            class="fixed right-5 bottom-21 z-40 grid h-11 w-11 place-items-center rounded-full bg-brand-800 text-white shadow-soft transition hover:bg-brand-900 sm:right-8 sm:bottom-24"
         >
             <x-icon name="arrow-up" class="h-5 w-5" />
         </button>
