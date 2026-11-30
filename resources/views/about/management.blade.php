@@ -21,7 +21,7 @@
         parent="About Us"
         :parent-href="route('about')"
         subtitle="Our leadership team stays close to every account. You will meet them in the first conversation and throughout your programme."
-        image="images/about/team.jpg"
+        image="images/office/office-21.jpeg"
     />
 
     {{-- Team --}}

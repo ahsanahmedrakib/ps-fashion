@@ -14,7 +14,7 @@
         eyebrow="Contact us"
         current="Contact"
         subtitle="Tell us what you are working on. We will come back with fabric options, sampling timelines and a clear plan for your programme."
-        image="images/capabilities/showroom.jpg"
+        image="images/office/office-17.jpeg"
     />
 
     <section class="section paper-texture">
@@ -213,6 +213,14 @@
                         referrerpolicy="no-referrer-when-downgrade"
                     ></iframe>
                 </div>
+            </div>
+
+            <div class="reveal reveal-up mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                @foreach (['office-18', 'office-19', 'office-20'] as $image)
+                    <div class="group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ $loop->index * 60 }}ms">
+                        <img src="{{ asset('images/office/'.$image.'.jpeg') }}" alt="Inside the PS Fashion Avenue sourcing office in Dhaka" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>

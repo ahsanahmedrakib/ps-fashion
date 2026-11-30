@@ -92,11 +92,13 @@
         </div>
     </section>
 
-    <x-cta
-        title="Tell us what you are making."
-        description="Send a tech pack, a reference sample or a rough idea. We will reply with the most sensible sourcing route, a timeline and honest pricing."
-        primaryLabel="Request a quote"
-        secondaryLabel="Read about us"
-        :secondaryHref="route('about')"
-    />
+    <div class="pt-16 sm:pt-20 lg:pt-24">
+        <x-cta
+            title="Tell us what you are making."
+            description="Send a tech pack, a reference sample or a rough idea. We will reply with the most sensible sourcing route, a timeline and honest pricing."
+            primaryLabel="Request a quote"
+            secondaryLabel="Read about us"
+            :secondaryHref="route('about')"
+        />
+    </div>
 @endsection

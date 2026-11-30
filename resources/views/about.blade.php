@@ -24,7 +24,7 @@
         eyebrow="About PS Fashion Avenue BD"
         current="About Us"
         subtitle="A Bangladesh-based garments buying house with a modern design studio, an accountable merchandising team and a vetted network of responsible vendors."
-        image="images/about/team.jpg"
+        image="images/office/office-4.jpeg"
     >
         <div class="mt-8 flex flex-wrap gap-3">
             <x-button :href="route('contact')" variant="gold" size="md">
@@ -41,11 +41,11 @@
             <div class="reveal reveal-left relative">
                 <div class="grid grid-cols-5 gap-3">
                     <div class="col-span-3 overflow-hidden rounded-sm">
-                        <img src="{{ asset('images/about/team.jpg') }}" alt="The PS Fashion Avenue merchandising team at work" loading="lazy" class="aspect-[3/4] w-full object-cover">
+                        <img src="{{ asset('images/office/office-5.jpeg') }}" alt="The PS Fashion Avenue merchandising team at work in the office" loading="lazy" class="aspect-[3/4] w-full object-cover">
                     </div>
                     <div class="col-span-2 space-y-3">
                         <div class="overflow-hidden rounded-sm">
-                            <img src="{{ asset('images/capabilities/design.jpg') }}" alt="Design development at PS Fashion Avenue BD" loading="lazy" class="aspect-square w-full object-cover">
+                            <img src="{{ asset('images/office/office-6.jpeg') }}" alt="Daily work inside the PS Fashion Avenue office" loading="lazy" class="aspect-square w-full object-cover">
                         </div>
                         <div class="flex flex-col justify-center rounded-sm bg-brand-950 p-4 text-white">
                             <p class="font-display text-3xl leading-none text-gold-300">{{ date('Y') - config('site.founded') }}+</p>

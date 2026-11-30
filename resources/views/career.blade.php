@@ -14,7 +14,7 @@
         eyebrow="Career"
         current="Career"
         subtitle="We are a small, senior team who care about the craft of sourcing. If you like solving real problems for real brands, we would like to meet you."
-        image="images/about/team.jpg"
+        image="images/office/office-9.jpeg"
     >
         <div class="mt-8 flex flex-wrap gap-3">
             <x-button :href="route('contact')" variant="gold" size="md">
@@ -56,7 +56,32 @@
             </div>
 
             <div class="reveal reveal-right overflow-hidden rounded-sm">
-                <img src="{{ asset('images/about/team.jpg') }}" alt="The PS Fashion Avenue team collaborating in the office" loading="lazy" class="aspect-[5/4] w-full object-cover">
+                <img src="{{ asset('images/office/office-10.jpeg') }}" alt="The PS Fashion Avenue team collaborating in the office" loading="lazy" class="aspect-[5/4] w-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    {{-- Inside the office --}}
+    <section class="section bg-cream">
+        <div class="shell">
+            <div class="reveal reveal-up flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-xl">
+                    <span class="eyebrow">Life at PS Fashion</span>
+                    <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">
+                        A look inside our office.
+                    </h2>
+                </div>
+                <p class="reveal reveal-right max-w-sm text-sm leading-relaxed text-slate-500">
+                    Bright workspaces, close-knit teams and a studio where ideas move quickly from sketch to sample.
+                </p>
+            </div>
+
+            <div class="mt-9 grid grid-cols-2 gap-3 lg:grid-cols-3">
+                @foreach (['office-11', 'office-12', 'office-13', 'office-14', 'office-15', 'office-16'] as $image)
+                    <div class="reveal reveal-up group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
+                        <img src="{{ asset('images/office/'.$image.'.jpeg') }}" alt="Inside the PS Fashion Avenue office in Dhaka" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -117,12 +142,14 @@
         </div>
     </section>
 
-    <x-cta
-        title="Let us hear from you."
-        description="Send your CV and a short note about the work you want to do. We read every application ourselves."
-        primaryLabel="Email our team"
-        :primaryHref="'mailto:'.config('site.email')"
-        secondaryLabel="About us"
-        :secondaryHref="route('about')"
-    />
+    <div class="pt-16 sm:pt-20 lg:pt-24">
+        <x-cta
+            title="Let us hear from you."
+            description="Send your CV and a short note about the work you want to do. We read every application ourselves."
+            primaryLabel="Email our team"
+            :primaryHref="'mailto:'.config('site.email')"
+            secondaryLabel="About us"
+            :secondaryHref="route('about')"
+        />
+    </div>
 @endsection

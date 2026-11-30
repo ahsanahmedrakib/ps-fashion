@@ -19,21 +19,12 @@ return [
         ['name' => 'LinkedIn', 'icon' => 'linkedin', 'url' => '#'],
     ],
 
-    'markets' => [
-        'United Kingdom',
-        'Europe',
-        'North America',
-        'Canada',
-        'Australia',
-        'Japan',
-    ],
-
-    'hero' => [
+      'hero' => [
         'eyebrow' => 'Garments buying house · Dhaka, Bangladesh',
         'title' => 'Apparel sourcing, designed around your brand.',
         'description' => 'We are your on-the-ground buying office in Bangladesh - connecting ambitious labels with the right vendors, developing product with care and delivering collections the world can trust.',
         'image' => 'images/capabilities/showroom.jpg',
-        'secondary_image' => 'images/about/team.jpg',
+        'secondary_image' => 'images/office/office-1.jpeg',
         'primary_label' => 'Start a conversation',
         'primary_url' => '/contact',
         'secondary_label' => 'Explore our work',
@@ -106,7 +97,7 @@ return [
             'icon' => 'handshake',
             'title' => 'Merchandising & Follow-up',
             'description' => 'Costing, order placement, T&A tracking and daily follow-up with the factory - handled by one accountable team.',
-            'image' => 'images/about/team.jpg',
+            'image' => 'images/office/office-2.jpeg',
         ],
         [
             'icon' => 'truck',

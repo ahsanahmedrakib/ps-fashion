@@ -27,7 +27,7 @@
         parent="About Us"
         :parent-href="route('about')"
         subtitle="A short walk through our studio, showroom and quality process - and the people who keep every programme moving."
-        image="images/capabilities/showroom.jpg"
+        image="images/office/office-23.jpeg"
     />
 
     {{-- Film --}}

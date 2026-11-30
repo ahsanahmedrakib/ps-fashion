@@ -109,11 +109,13 @@
         </div>
     </section>
 
-    <x-cta
-        title="A full support system, under one name."
-        description="You deal with one buying team, backed by design, quality and logistics specialists who already know your account."
-        primaryLabel="Talk to our team"
-        secondaryLabel="Explore our services"
-        :secondaryHref="route('services')"
-    />
+    <div class="pt-16 sm:pt-20 lg:pt-24">
+        <x-cta
+            title="A full support system, under one name."
+            description="You deal with one buying team, backed by design, quality and logistics specialists who already know your account."
+            primaryLabel="Talk to our team"
+            secondaryLabel="Explore our services"
+            :secondaryHref="route('services')"
+        />
+    </div>
 @endsection

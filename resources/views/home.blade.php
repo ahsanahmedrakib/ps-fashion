@@ -8,7 +8,6 @@
         $hero = config('site.hero');
         $intro = config('site.intro');
         $stats = config('site.stats');
-        $markets = config('site.markets');
         $services = config('site.services');
         $products = config('site.products');
         $gallery = collect($products)->where('nav', true);
@@ -91,22 +90,6 @@
             </div>
         </div>
     </section>
-
-    {{-- Market marquee --}}
-    <div class="border-y border-line/70 bg-paper">
-        <div class="marquee overflow-hidden py-4">
-            <div class="marquee-track items-center gap-10 pr-10">
-                @for ($i = 0; $i < 2; $i++)
-                    @foreach ($markets as $market)
-                        <span class="flex items-center gap-10 text-[0.72rem] font-bold tracking-[0.24em] text-brand-700 uppercase">
-                            {{ $market }}
-                            <span class="h-1.5 w-1.5 rotate-45 bg-gold-400"></span>
-                        </span>
-                    @endforeach
-                @endfor
-            </div>
-        </div>
-    </div>
 
     {{-- Intro --}}
     <section class="section paper-texture">
@@ -253,8 +236,8 @@
             <div class="reveal reveal-left relative">
                 <div class="overflow-hidden rounded-sm">
                     <img
-                        src="{{ asset('images/capabilities/production.jpg') }}"
-                        alt="Fabric and colour development at the PS Fashion design studio"
+                        src="{{ asset('images/office/office-3.jpeg') }}"
+                        alt="The PS Fashion Avenue team at work inside the office"
                         loading="lazy"
                         class="aspect-[4/5] w-full object-cover"
                     >

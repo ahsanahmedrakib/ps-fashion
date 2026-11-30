@@ -153,11 +153,13 @@
         </section>
     @endif
 
-    <x-cta
-        :title="'Ready to develop '.strtolower($product['name']).'?'"
-        description="Send us your tech pack or a simple reference. We will come back with fabric options, sampling timelines and a clear production plan."
-        primaryLabel="Request a quote"
-        secondaryLabel="Explore our services"
-        :secondaryHref="route('services')"
-    />
+    <div class="pt-16 sm:pt-20 lg:pt-24">
+        <x-cta
+            :title="'Ready to develop '.strtolower($product['name']).'?'"
+            description="Send us your tech pack or a simple reference. We will come back with fabric options, sampling timelines and a clear production plan."
+            primaryLabel="Request a quote"
+            secondaryLabel="Explore our services"
+            :secondaryHref="route('services')"
+        />
+    </div>
 @endsection

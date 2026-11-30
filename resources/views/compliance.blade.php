@@ -83,11 +83,13 @@
         </div>
     </section>
 
-    <x-cta
-        title="Responsible sourcing starts with a conversation."
-        description="Tell us what your compliance team needs to see. We will help you build a vendor shortlist that meets it."
-        primaryLabel="Talk to our team"
-        secondaryLabel="Our services"
-        :secondaryHref="route('services')"
-    />
+    <div class="pt-16 sm:pt-20 lg:pt-24">
+        <x-cta
+            title="Responsible sourcing starts with a conversation."
+            description="Tell us what your compliance team needs to see. We will help you build a vendor shortlist that meets it."
+            primaryLabel="Talk to our team"
+            secondaryLabel="Our services"
+            :secondaryHref="route('services')"
+        />
+    </div>
 @endsection

@@ -19,7 +19,7 @@
         parent="About Us"
         :parent-href="route('about')"
         subtitle="On why PS Fashion Avenue BD was founded, and the standard we hold ourselves to every day."
-        image="images/about/team.jpg"
+        image="images/office/office-22.jpeg"
     />
 
     {{-- Letter --}}
