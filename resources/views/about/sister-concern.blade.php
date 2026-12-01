@@ -122,6 +122,48 @@
             ['images/sister-concern/welfare-water.jpg', 'Pure drinking water'],
             ['images/sister-concern/welfare-first-aid.jpg', 'First aid'],
         ];
+
+        $certifications = [
+            [
+                'icon' => 'recycle',
+                'name' => 'Global Recycled Standard',
+                'standard' => 'GRS 4.0',
+                'valid' => '16 Feb 2026',
+                'description' => 'Scope certification for recycled-content knitted and manufactured apparel, audited by GCL International Ltd.',
+                'details' => [
+                    'Certificate' => 'GCL-302452-GRS-2025',
+                    'Scope' => 'Knitting & manufacturing',
+                    'Products' => "Men's & women's apparel",
+                ],
+                'file' => '302452_GRS_CERTIFICATE_20250223080231.pdf',
+            ],
+            [
+                'icon' => 'shield',
+                'name' => 'amfori BSCI',
+                'standard' => 'Social audit',
+                'valid' => '31 Aug 2027',
+                'description' => 'Full amfori BSCI social compliance audit of the factory, covering labour rights, health, safety and business ethics.',
+                'details' => [
+                    'Monitoring ID' => '26-0427209',
+                    'amfori ID' => '050-001910-000',
+                    'Audit partner' => 'TÜV SÜD',
+                ],
+                'file' => 'BSCI AUDIT REPORT OF KRISHNACHURA.pdf',
+            ],
+            [
+                'icon' => 'leaf',
+                'name' => 'OEKO-TEX STANDARD 100',
+                'standard' => 'Product class I',
+                'valid' => '31 Mar 2027',
+                'description' => 'Certified safe knitted ready-made garments, tested for harmful substances to the strictest baby-article class.',
+                'details' => [
+                    'Certificate' => 'DH000 236358',
+                    'Issued by' => 'OETI, Vienna',
+                    'Scope' => 'Knitted garments',
+                ],
+                'file' => 'OEKO-TEX Certificate of Krishnachura Fashion.pdf',
+            ],
+        ];
     @endphp
 
     <x-page-hero
@@ -361,6 +403,51 @@
         </div>
     </section>
 
+    {{-- Certifications --}}
+    <section class="section paper-texture">
+        <div class="shell">
+            <div class="reveal reveal-up max-w-2xl">
+                <span class="eyebrow">Certifications & compliance</span>
+                <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">
+                    Audited, certified and traceable.
+                </h2>
+                <p class="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
+                    Krishnachura Fashions Ltd. holds independent social and product certifications. Open any certificate below to review the full document.
+                </p>
+            </div>
+
+            <div class="mt-10 grid gap-5 md:grid-cols-3">
+                @foreach ($certifications as $certification)
+                    <article class="reveal reveal-up flex flex-col rounded-xl border border-line bg-cream p-7" style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="grid h-11 w-11 place-items-center rounded-full bg-white text-gold-600 shadow-sm">
+                                <x-icon :name="$certification['icon']" class="h-5 w-5" />
+                            </span>
+                            <span class="rounded-full border border-gold-300 bg-gold-50 px-2.5 py-1 text-[0.56rem] font-bold tracking-[0.1em] text-gold-700 uppercase">Valid to {{ $certification['valid'] }}</span>
+                        </div>
+                        <h3 class="mt-5 font-display text-xl leading-snug font-medium text-ink">{{ $certification['name'] }}</h3>
+                        <p class="mt-1 text-[0.62rem] font-bold tracking-[0.14em] text-gold-600 uppercase">{{ $certification['standard'] }}</p>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-500">{{ $certification['description'] }}</p>
+
+                        <dl class="mt-5 space-y-1.5 border-t border-line pt-4 text-xs">
+                            @foreach ($certification['details'] as $label => $value)
+                                <div class="flex justify-between gap-3">
+                                    <dt class="text-slate-400">{{ $label }}</dt>
+                                    <dd class="text-right font-medium text-brand-800">{{ $value }}</dd>
+                                </div>
+                            @endforeach
+                        </dl>
+
+                        <a href="{{ asset('files/sister-concern/'.rawurlencode($certification['file'])) }}" target="_blank" rel="noopener noreferrer" class="link-underline mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800">
+                            View certificate (PDF)
+                            <x-icon name="external" class="h-4 w-4" />
+                        </a>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     {{-- Contacts --}}
     <section class="relative overflow-hidden bg-brand-950">
         <div class="pointer-events-none absolute inset-0 pattern-grid opacity-60"></div>
@@ -395,7 +482,7 @@
             </div>
 
             <p class="reveal reveal-up mt-8 text-center text-sm text-white/50">
-                Website: <a href="https://www.krishnachura-group.com" target="_blank" rel="noopener noreferrer" class="text-gold-300 transition hover:text-white">www.krishnachura-group.com</a>
+                Website: <a href="https://www.krishnachuragroup.com" target="_blank" rel="noopener noreferrer" class="text-gold-300 transition hover:text-white">www.krishnachuragroup.com</a>
             </p>
         </div>
     </section>
