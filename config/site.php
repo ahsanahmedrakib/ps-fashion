@@ -7,9 +7,9 @@ return [
     'tagline' => 'Garments Buying House',
     'description' => 'PS Fashion Avenue BD is a Bangladesh-based garments buying house connecting global fashion brands with responsible, certified and reliable apparel sourcing partners.',
     'email' => 'info@psfashionavenue.com',
-    'phone' => '+880 1712 345 678',
-    'phone_href' => '+8801712345678',
-    'whatsapp' => '+8801712345678',
+    'phone' => '01735 355 077',
+    'phone_href' => '+8801735355077',
+    'whatsapp' => '+8801735355077',
     'hours' => 'Saturday - Thursday: 9AM - 7PM (UTC +06:00)',
     'founded' => 2011,
 
@@ -19,7 +19,7 @@ return [
         ['name' => 'LinkedIn', 'icon' => 'linkedin', 'url' => '#'],
     ],
 
-      'hero' => [
+    'hero' => [
         'eyebrow' => 'Garments buying house · Dhaka, Bangladesh',
         'title' => 'Apparel sourcing, designed around your brand.',
         'description' => 'We are your on-the-ground buying office in Bangladesh - connecting ambitious labels with the right vendors, developing product with care and delivering collections the world can trust.',
@@ -541,9 +541,9 @@ return [
             'label' => 'Head Office',
             'city' => 'Dhaka',
             'country' => 'Bangladesh',
-            'address' => 'Level 5, House 42, Road 11, Banani, Dhaka 1213',
+            'address' => '6th Floor, House #20, Road #10, Sector #6, Uttara, Dhaka',
             'roles' => ['Merchandising', 'Design & Development', 'Sourcing'],
-            'map' => 'Banani, Dhaka, Bangladesh',
+            'map' => 'Uttara, Dhaka, Bangladesh',
             'icon' => 'office',
             'note' => 'Our commercial and product development hub, minutes from the city\'s leading fabric and trim markets.',
         ],

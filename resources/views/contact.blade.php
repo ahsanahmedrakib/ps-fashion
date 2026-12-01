@@ -194,23 +194,25 @@
                     <p class="mt-4 text-sm leading-relaxed text-slate-500">{{ $headOffice['address'] }}</p>
                     <p class="mt-2 text-sm leading-relaxed text-slate-500">Appointments are welcome - let us know what you would like to see and we will arrange vendor visits where possible.</p>
                     <a
-                        href="https://www.openstreetmap.org/search?query=Banani%2C%20Dhaka%2C%20Bangladesh"
+                        href="https://www.google.com/maps/search/?api=1&query=23.87210739598447,90.402436204104"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="link-underline mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-800"
                     >
-                        Open in OpenStreetMap
+                        Open in Google Maps
                         <x-icon name="arrow-up-right" class="h-4 w-4" />
                     </a>
                 </div>
 
                 <div class="overflow-hidden rounded-xl border border-line p-1.5">
                     <iframe
-                        title="PS Fashion Avenue BD location on OpenStreetMap"
-                        src="https://www.openstreetmap.org/export/embed.html?bbox=90.3986%2C23.7887%2C90.4146%2C23.7987&amp;layer=mapnik&amp;marker=23.7937%2C90.4066"
+                        title="PS Fashion Avenue BD location on Google Maps"
+                        src="https://maps.google.com/maps?q=23.87210739598447,90.402436204104&z=17&t=k&output=embed"
                         class="h-[340px] w-full rounded-lg sm:h-[420px]"
+                        style="border:0;"
                         loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen
+                        referrerpolicy="strict-origin-when-cross-origin"
                     ></iframe>
                 </div>
             </div>

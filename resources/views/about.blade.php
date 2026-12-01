@@ -14,7 +14,7 @@
             ['Vision', 'What we are building towards, and the commitments that guide us.', route('about.vision'), 'target', '02'],
             ['MD\'s Message', 'A personal note on honesty, accountability and partnership.', route('about.message'), 'quote', '03'],
             ['Our Management', 'The senior team that stays close to every account.', route('about.management'), 'users', '04'],
-            ['Sister Concern', 'The specialist design, quality and logistics units behind us.', route('about.sister-concern'), 'globe', '05'],
+            ['Sister Concern', 'Krishnachura Fashions Ltd. - our export-oriented knitwear factory.', route('about.sister-concern'), 'globe', '05'],
             ['Video', 'A short film from inside our studio, showroom and supply chain.', route('about.video'), 'play', '06'],
         ];
     @endphp
@@ -208,13 +208,13 @@
     <section class="section bg-cream">
         <div class="shell grid gap-5 lg:grid-cols-2">
             <a href="{{ route('about.sister-concern') }}" class="reveal reveal-up group relative overflow-hidden rounded-2xl">
-                <img src="{{ asset('images/capabilities/design.jpg') }}" alt="Design studio" loading="lazy" class="h-[340px] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                <img src="{{ asset('images/sister-concern/factory-building.jpg') }}" alt="Krishnachura Fashions Ltd. factory building" loading="lazy" class="h-[340px] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
                 <div class="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent"></div>
                 <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
                     <span class="eyebrow eyebrow-light">Sister concern</span>
-                    <h2 class="mt-3 font-display text-2xl font-medium text-white sm:text-3xl">A small group built around one promise.</h2>
+                    <h2 class="mt-3 font-display text-2xl font-medium text-white sm:text-3xl">Our sister concern in knitwear.</h2>
                     <span class="mt-4 inline-flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.14em] text-gold-300 uppercase">
-                        Meet our specialist units
+                        Explore the factory
                         <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
                     </span>
                 </div>
