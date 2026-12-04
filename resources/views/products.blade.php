@@ -19,7 +19,7 @@
     >
         <div class="mt-8 flex flex-wrap gap-2">
             @foreach ($products as $product)
-                <a href="{{ route('products.show', $product['slug']) }}" class="rounded-full border border-white/20 px-4 py-2 text-[0.68rem] font-bold tracking-[0.1em] text-white/75 uppercase transition hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950">
+                <a href="{{ route('products.show', $product['slug']) }}" class="rounded-full border border-white/20 px-4 py-2 text-[0.68rem] font-bold tracking-widest text-white/75 uppercase transition hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950">
                     {{ $product['name'] }}
                 </a>
             @endforeach

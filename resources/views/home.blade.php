@@ -30,7 +30,7 @@
                     <span class="min-w-0">{{ $hero['eyebrow'] }}</span>
                 </span>
 
-                <h1 class="mt-6 font-display text-[2.6rem] leading-[0.98] font-medium tracking-[-0.025em] text-white sm:text-6xl lg:text-[4.15rem]">
+                <h1 class="mt-6 font-display text-[2.6rem] leading-[0.98] font-medium tracking-tight text-white sm:text-6xl lg:text-[4.15rem]">
                     Apparel sourcing,
                     <span class="mt-1 block italic text-gradient-gold">designed around</span>
                     your brand.
@@ -50,7 +50,7 @@
                     </x-button>
                 </div>
 
-                <ul class="mt-9 flex flex-col gap-3 text-[0.72rem] font-semibold tracking-[0.1em] text-white/55 uppercase sm:flex-row sm:flex-wrap sm:gap-x-6">
+                <ul class="mt-9 flex flex-col gap-3 text-[0.72rem] font-semibold tracking-widest text-white/55 uppercase sm:flex-row sm:flex-wrap sm:gap-x-6">
                     @foreach ($hero['points'] as $point)
                         <li class="flex items-center gap-2">
                             <span class="h-1.5 w-1.5 rounded-full bg-gold-400"></span>
@@ -219,7 +219,7 @@
                             </span>
                             <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                                 <h3 class="font-display text-xl font-medium leading-tight text-white sm:text-2xl">{{ $product['name'] }}</h3>
-                                <p class="mt-1 text-[0.62rem] font-semibold tracking-[0.1em] text-gold-200 uppercase">
+                                <p class="mt-1 text-[0.62rem] font-semibold tracking-widest text-gold-200 uppercase">
                                     {{ implode(' · ', array_slice($product['children'], 0, 3)) }}
                                 </p>
                             </div>

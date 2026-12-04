@@ -25,7 +25,7 @@
 
         <div class="absolute inset-x-0 bottom-0 p-5">
             <h3 class="font-display text-2xl font-medium leading-tight text-white">{{ $product['name'] }}</h3>
-            <p class="mt-1 text-[0.68rem] font-semibold tracking-[0.1em] text-gold-200 uppercase">
+            <p class="mt-1 text-[0.68rem] font-semibold tracking-widest text-gold-200 uppercase">
                 {{ implode(' · ', array_slice($product['children'], 0, 3)) }}
             </p>
         </div>

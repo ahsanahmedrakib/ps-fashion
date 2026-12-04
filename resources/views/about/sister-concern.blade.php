@@ -423,7 +423,7 @@
                             <span class="grid h-11 w-11 place-items-center rounded-full bg-white text-gold-600 shadow-sm">
                                 <x-icon :name="$certification['icon']" class="h-5 w-5" />
                             </span>
-                            <span class="rounded-full border border-gold-300 bg-gold-50 px-2.5 py-1 text-[0.56rem] font-bold tracking-[0.1em] text-gold-700 uppercase">Valid to {{ $certification['valid'] }}</span>
+                            <span class="rounded-full border border-gold-300 bg-gold-50 px-2.5 py-1 text-[0.56rem] font-bold tracking-widest text-gold-700 uppercase">Valid to {{ $certification['valid'] }}</span>
                         </div>
                         <h3 class="mt-5 font-display text-xl leading-snug font-medium text-ink">{{ $certification['name'] }}</h3>
                         <p class="mt-1 text-[0.62rem] font-bold tracking-[0.14em] text-gold-600 uppercase">{{ $certification['standard'] }}</p>

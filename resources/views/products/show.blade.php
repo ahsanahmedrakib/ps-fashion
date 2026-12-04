@@ -20,7 +20,7 @@
     >
         <div class="mt-8 flex flex-wrap gap-2">
             @foreach ($product['children'] as $child)
-                <span class="rounded-full border border-white/20 px-4 py-2 text-[0.66rem] font-bold tracking-[0.1em] text-white/75 uppercase">
+                <span class="rounded-full border border-white/20 px-4 py-2 text-[0.66rem] font-bold tracking-widest text-white/75 uppercase">
                     {{ $child }}
                 </span>
             @endforeach
