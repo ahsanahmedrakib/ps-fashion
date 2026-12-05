@@ -38,7 +38,7 @@
         <div class="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div class="reveal reveal-left relative">
                 <div class="overflow-hidden rounded-sm">
-                    <img src="{{ asset('images/office/office-8.jpeg') }}" alt="Inside the PS Fashion Avenue office in Dhaka" loading="lazy" class="aspect-[4/5] w-full object-cover">
+                    <img src="{{ asset('images/office/office-8.jpeg') }}" alt="Inside the PS Fashion Avenue office in Dhaka" loading="lazy" class="aspect-4/5 w-full object-cover">
                 </div>
                 <div class="absolute -right-4 -bottom-4 h-28 w-28 rounded-sm border border-gold-400/50"></div>
                 <div class="absolute bottom-6 left-6 rounded-sm bg-brand-950/90 px-4 py-3 text-white backdrop-blur">
