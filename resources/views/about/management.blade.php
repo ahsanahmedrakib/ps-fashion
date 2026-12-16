@@ -5,8 +5,6 @@
 
 @section('content')
     @php
-        $team = config('site.management');
-
         $practices = [
             ['users', 'Cross-functional pods', 'Each account is supported by merchandising, design, quality and logistics together - not passed between silos.'],
             ['clock', 'Weekly account reviews', 'Open orders, risks and upcoming milestones are reviewed every week, with actions owned by name.'],
@@ -41,13 +39,21 @@
                 @foreach ($team as $member)
                     <article class="reveal reveal-up overflow-hidden rounded-xl border border-line bg-cream" style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
                         <div class="relative overflow-hidden bg-white">
-                            <img src="{{ asset($member['image']) }}" alt="{{ $member['name'] }}, {{ $member['role'] }}" loading="lazy" class="aspect-[4/5] w-full object-cover object-top">
+                            @if ($member->image_url)
+                                <img src="{{ $member->image_url }}" alt="{{ $member->name }}, {{ $member->designation }}" loading="lazy" class="aspect-[4/5] w-full object-cover object-top">
+                            @else
+                                <div class="grid aspect-[4/5] w-full place-items-center bg-brand-900">
+                                    <span class="font-display text-6xl text-gold-300/80">{{ $member->initials }}</span>
+                                </div>
+                            @endif
                             <div class="absolute inset-0 bg-gradient-to-t from-brand-950/40 to-transparent"></div>
                         </div>
                         <div class="p-7">
-                            <h3 class="font-display text-xl font-medium text-ink">{{ $member['name'] }}</h3>
-                            <p class="mt-1 text-[0.64rem] font-bold tracking-[0.12em] text-gold-600 uppercase">{{ $member['role'] }}</p>
-                            <p class="mt-4 text-sm leading-relaxed text-slate-500">{{ $member['bio'] }}</p>
+                            <h3 class="font-display text-xl font-medium text-ink">{{ $member->name }}</h3>
+                            <p class="mt-1 text-[0.64rem] font-bold tracking-[0.12em] text-gold-600 uppercase">{{ $member->designation }}</p>
+                            @if ($member->description)
+                                <p class="mt-4 text-sm leading-relaxed text-slate-500">{{ $member->description }}</p>
+                            @endif
                         </div>
                     </article>
                 @endforeach

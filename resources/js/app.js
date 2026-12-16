@@ -215,12 +215,107 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (button) {
                 button.disabled = true;
-                button.classList.add('cursor-wait', 'opacity-70');
+                button.setAttribute('aria-busy', 'true');
+                button.classList.add('opacity-70');
             }
 
             if (label) {
                 label.textContent = 'Sending...';
             }
+        });
+    });
+
+    document.querySelectorAll('[data-ajax-form]').forEach((form) => {
+        const submit = form.querySelector('[type="submit"]');
+
+        const setBusy = (busy) => {
+            if (!submit) return;
+
+            submit.disabled = busy;
+            submit.classList.toggle('opacity-70', busy);
+
+            if (busy) {
+                submit.setAttribute('aria-busy', 'true');
+            } else {
+                submit.removeAttribute('aria-busy');
+            }
+        };
+
+        const clearErrors = () => {
+            form.querySelectorAll('[data-ajax-error]').forEach((element) => element.remove());
+            form.querySelectorAll('.field-error').forEach((field) => field.classList.remove('field-error'));
+            form.querySelectorAll('[aria-invalid="true"]').forEach((field) => field.setAttribute('aria-invalid', 'false'));
+            form.querySelector('[data-ajax-banner]')?.remove();
+        };
+
+        const showErrors = (errors) => {
+            let firstField = null;
+
+            Object.entries(errors).forEach(([name, messages]) => {
+                const field = form.querySelector(`[name="${name}"]`);
+
+                if (!field) return;
+
+                firstField = firstField || field;
+                field.classList.add('field-error');
+                field.setAttribute('aria-invalid', 'true');
+
+                const message = document.createElement('p');
+                message.dataset.ajaxError = '';
+                message.className = 'mt-1.5 text-xs text-ember-600';
+                message.textContent = messages[0];
+                field.parentElement.appendChild(message);
+            });
+
+            firstField?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+        };
+
+        const showBanner = (text) => {
+            const banner = document.createElement('div');
+            banner.dataset.ajaxBanner = '';
+            banner.className = 'rounded-lg border border-ember-200 bg-ember-50 px-4 py-3 text-sm text-ember-700';
+            banner.textContent = text;
+            form.prepend(banner);
+        };
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            clearErrors();
+
+            if (!form.reportValidity()) return;
+
+            setBusy(true);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: (form.method || 'POST').toUpperCase(),
+                    headers: {
+                        Accept: 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: new FormData(form),
+                });
+
+                if (response.status === 422) {
+                    const data = await response.json();
+                    showErrors(data.errors || {});
+
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+
+                const data = await response.json().catch(() => ({}));
+                window.location.assign(data.redirect || window.location.href);
+
+                return;
+            } catch (error) {
+                showBanner('Something went wrong while sending. Please try again.');
+            }
+
+            setBusy(false);
         });
     });
 

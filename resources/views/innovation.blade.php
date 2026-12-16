@@ -6,7 +6,6 @@
 @section('content')
     @php
         $innovation = config('site.innovation');
-        $services = config('site.services');
     @endphp
 
     <x-page-hero

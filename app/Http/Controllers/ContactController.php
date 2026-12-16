@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
+use App\Models\Product;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -11,10 +13,16 @@ class ContactController extends Controller
 {
     public function show(): View
     {
-        return view('contact');
+        return view('contact', [
+            'products' => Product::query()
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->get(),
+        ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
@@ -26,6 +34,14 @@ class ContactController extends Controller
 
         ContactMessage::create($validated);
 
-        return back()->with('success', 'Thank you for your message. Our team will get back to you shortly.');
+        $message = 'Thank you for your message. Our team will get back to you shortly.';
+
+        if ($request->expectsJson()) {
+            session()->flash('success', $message);
+
+            return response()->json(['redirect' => route('contact')]);
+        }
+
+        return back()->with('success', $message);
     }
 }

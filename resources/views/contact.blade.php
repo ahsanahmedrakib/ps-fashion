@@ -99,7 +99,7 @@
                     <h2 class="mt-4 font-display text-2xl font-medium text-ink sm:text-3xl">Tell us about your project</h2>
                     <p class="mt-2 text-sm leading-relaxed text-slate-500">Fields marked with an asterisk are required.</p>
 
-                    <form action="{{ route('contact.store') }}" method="POST" class="mt-6 space-y-5" novalidate>
+                    <form action="{{ route('contact.store') }}" method="POST" class="mt-6 space-y-5" novalidate data-ajax-form>
                         @csrf
 
                         <div class="grid gap-5 sm:grid-cols-2">
@@ -138,8 +138,8 @@
                                 <label for="product_category" class="mb-2 block text-xs font-semibold text-brand-800">Product category</label>
                                 <select id="product_category" name="product_category" class="field @error('product_category') field-error @enderror">
                                     <option value="">Select a category</option>
-                                    @foreach (config('site.products') as $product)
-                                        <option value="{{ $product['name'] }}" @selected(old('product_category') === $product['name'])>{{ $product['name'] }}</option>
+                                    @foreach ($products as $product)
+                                        <option value="{{ $product->name }}" @selected(old('product_category') === $product->name)>{{ $product->name }}</option>
                                     @endforeach
                                     <option value="Other" @selected(old('product_category') === 'Other')>Other</option>
                                 </select>

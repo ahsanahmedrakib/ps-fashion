@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "concurrently -k \"php artisan serve --host=127.0.0.1 --port=5000\" \"vite\"",
+        "dev": "concurrently -k \"php artisan serve --host=127.0.0.1 --port=9000\" \"vite\"",
         "build": "vite build"
     },
     "devDependencies": {

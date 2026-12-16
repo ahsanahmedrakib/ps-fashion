@@ -8,9 +8,7 @@
         $hero = config('site.hero');
         $intro = config('site.intro');
         $stats = config('site.stats');
-        $services = config('site.services');
-        $products = config('site.products');
-        $gallery = collect($products)->where('nav', true);
+        $gallery = collect($gallery)->where('show_in_nav', true);
         $differentiators = config('site.differentiators');
         $process = config('site.process');
         $pillars = config('site.pillars');
@@ -158,20 +156,22 @@
             <div class="mt-10 grid gap-x-14 md:grid-cols-2">
                 @foreach ($services as $service)
                     <a
-                        href="{{ route('services') }}#{{ \Illuminate\Support\Str::slug($service['title']) }}"
+                        href="{{ route('services') }}#{{ \Illuminate\Support\Str::slug($service->title) }}"
                         class="reveal reveal-up group flex items-start gap-5 border-t border-line py-6"
                         style="--reveal-delay: {{ ($loop->index % 2) * 70 }}ms"
                     >
                         <span class="number-badge mt-1 shrink-0 text-base">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-white text-brand-700 transition group-hover:border-gold-400 group-hover:bg-gold-400 group-hover:text-brand-950">
-                            <x-icon :name="$service['icon']" class="h-5 w-5" />
+                        <span class="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-line bg-white">
+                            @if ($service->cover_url)
+                                <img src="{{ $service->cover_url }}" alt="" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            @endif
                         </span>
                         <span class="flex-1">
                             <span class="flex items-center justify-between gap-3">
-                                <span class="font-display text-xl font-medium text-ink transition group-hover:text-brand-700">{{ $service['title'] }}</span>
+                                <span class="font-display text-xl font-medium text-ink transition group-hover:text-brand-700">{{ $service->title }}</span>
                                 <x-icon name="arrow-up-right" class="h-4 w-4 shrink-0 text-gold-500 opacity-0 transition group-hover:opacity-100" />
                             </span>
-                            <span class="mt-1.5 block text-sm leading-relaxed text-slate-500">{{ $service['description'] }}</span>
+                            <span class="mt-1.5 block text-sm leading-relaxed text-slate-500">{{ $service->description }}</span>
                         </span>
                     </a>
                 @endforeach
@@ -201,26 +201,28 @@
             <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
                 @foreach ($gallery as $product)
                     <a
-                        href="{{ route('products.show', $product['slug']) }}"
+                        href="{{ route('products.show', $product->slug) }}"
                         class="reveal reveal-up product-card group {{ $loop->first ? 'col-span-2 row-span-2' : '' }}"
                         style="--reveal-delay: {{ $loop->index * 60 }}ms"
                     >
                         <div class="product-media relative overflow-hidden rounded-sm bg-paper-deep {{ $loop->first ? 'aspect-[4/4.4] lg:aspect-auto lg:h-full' : 'aspect-[4/5]' }}">
-                            <img
-                                src="{{ asset($product['image']) }}"
-                                alt="{{ $product['name'] }} sourced through {{ config('site.name') }}"
-                                loading="lazy"
-                                class="h-full w-full object-cover"
-                            >
+                            @if ($product->cover_url)
+                                <img
+                                    src="{{ $product->cover_url }}"
+                                    alt="{{ $product->name }} sourced through {{ config('site.name') }}"
+                                    loading="lazy"
+                                    class="h-full w-full object-cover"
+                                >
+                            @endif
                             <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-brand-950/5 to-transparent"></div>
                             <span class="absolute top-3 left-3 font-display text-sm text-white/80">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <span class="product-arrow absolute top-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-brand-900 backdrop-blur">
                                 <x-icon name="arrow-up-right" class="h-4 w-4" />
                             </span>
                             <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                                <h3 class="font-display text-xl font-medium leading-tight text-white sm:text-2xl">{{ $product['name'] }}</h3>
+                                <h3 class="font-display text-xl font-medium leading-tight text-white sm:text-2xl">{{ $product->name }}</h3>
                                 <p class="mt-1 text-[0.62rem] font-semibold tracking-widest text-gold-200 uppercase">
-                                    {{ implode(' · ', array_slice($product['children'], 0, 3)) }}
+                                    {{ implode(' · ', array_slice($product->children ?? [], 0, 3)) }}
                                 </p>
                             </div>
                         </div>

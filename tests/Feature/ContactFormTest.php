@@ -54,6 +54,33 @@ class ContactFormTest extends TestCase
         $this->assertDatabaseCount('contact_messages', 0);
     }
 
+    public function test_ajax_submission_stores_message_and_returns_redirect(): void
+    {
+        $response = $this->postJson(route('contact.store'), [
+            'name' => 'Jane Buyer',
+            'email' => 'jane@example.com',
+            'subject' => 'Request a quote',
+            'message' => 'Hello from fetch.',
+        ]);
+
+        $response->assertOk()->assertJson(['redirect' => route('contact')]);
+
+        $this->assertDatabaseHas('contact_messages', ['email' => 'jane@example.com']);
+        $this->assertSame(
+            'Thank you for your message. Our team will get back to you shortly.',
+            session('success'),
+        );
+    }
+
+    public function test_ajax_validation_errors_are_returned_without_storing(): void
+    {
+        $this->postJson(route('contact.store'), [])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['name', 'email', 'subject', 'message']);
+
+        $this->assertDatabaseCount('contact_messages', 0);
+    }
+
     public function test_optional_phone_can_be_left_empty(): void
     {
         $this->from(route('contact'))->post(route('contact.store'), [

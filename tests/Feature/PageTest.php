@@ -2,10 +2,21 @@
 
 namespace Tests\Feature;
 
+use App\Models\Product;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PageTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed();
+    }
+
     public function test_home_page_is_displayed(): void
     {
         $response = $this->get(route('home'));
@@ -61,19 +72,23 @@ class PageTest extends TestCase
 
         $response->assertOk();
 
-        foreach (config('site.products') as $product) {
-            $response->assertSee($product['name']);
+        foreach (Product::all() as $product) {
+            $response->assertSee($product->name);
         }
     }
 
     public function test_every_product_category_has_its_own_page(): void
     {
-        foreach (config('site.products') as $product) {
-            $this->get(route('products.show', $product['slug']))
+        foreach (Product::all() as $product) {
+            $this->get(route('products.show', $product->slug))
                 ->assertOk()
-                ->assertSee($product['name'])
-                ->assertSee($product['summary'])
-                ->assertSee($product['specs'][0]['value']);
+                ->assertSee($product->name)
+                ->assertSee($product->summary)
+                ->assertSee($product->specList()[0]['value'])
+                ->assertSee('data-gallery-open', false)
+                ->assertSee('data-lightbox', false)
+                ->assertSee('data-lightbox-prev', false)
+                ->assertSee('data-lightbox-next', false);
         }
     }
 

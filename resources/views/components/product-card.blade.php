@@ -1,18 +1,20 @@
 @props(['product', 'index' => 0])
 
 <a
-    href="{{ route('products.show', $product['slug']) }}"
+    href="{{ route('products.show', $product->slug) }}"
     class="product-card group block focus-visible:outline-none"
-    aria-label="{{ $product['name'] }} - view product category"
+    aria-label="{{ $product->name }} - view product category"
 >
     <div class="product-media relative aspect-[4/5] overflow-hidden rounded-sm bg-paper-deep">
-        <img
-            src="{{ asset($product['image']) }}"
-            alt="{{ $product['name'] }} sourced and developed through {{ config('site.name') }}"
-            loading="lazy"
-            decoding="async"
-            class="h-full w-full object-cover"
-        >
+        @if ($product->cover_url)
+            <img
+                src="{{ $product->cover_url }}"
+                alt="{{ $product->name }} sourced and developed through {{ config('site.name') }}"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+            >
+        @endif
         <div class="absolute inset-0 bg-gradient-to-t from-brand-950/75 via-brand-950/5 to-transparent"></div>
 
         <span class="absolute top-3 left-3 font-display text-sm text-white/80">
@@ -24,9 +26,9 @@
         </span>
 
         <div class="absolute inset-x-0 bottom-0 p-5">
-            <h3 class="font-display text-2xl font-medium leading-tight text-white">{{ $product['name'] }}</h3>
+            <h3 class="font-display text-2xl leading-tight font-medium text-white">{{ $product->name }}</h3>
             <p class="mt-1 text-[0.68rem] font-semibold tracking-widest text-gold-200 uppercase">
-                {{ implode(' · ', array_slice($product['children'], 0, 3)) }}
+                {{ implode(' · ', array_slice($product->children ?? [], 0, 3)) }}
             </p>
         </div>
     </div>

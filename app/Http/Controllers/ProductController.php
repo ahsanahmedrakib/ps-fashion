@@ -2,23 +2,39 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    public function show(string $product): View
+    public function index(): View
     {
-        $products = collect(config('site.products'));
-        $category = $products->firstWhere('slug', $product);
+        return view('products', [
+            'products' => Product::query()
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->get(),
+        ]);
+    }
 
-        abort_if($category === null, 404);
+    public function show(Product $product): View
+    {
+        abort_unless($product->is_active, 404);
 
-        $index = $products->search(fn (array $item): bool => $item['slug'] === $product);
-        $related = $products->slice($index + 1)->concat($products->slice(0, $index))->take(3)->values();
+        $products = Product::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+
+        $index = $products->search(fn (Product $item): bool => $item->is($product));
 
         return view('products.show', [
-            'product' => $category,
-            'related' => $related,
+            'product' => $product->load('images'),
+            'related' => $index === false
+                ? $products->take(3)
+                : $products->slice($index + 1)->concat($products->slice(0, $index))->take(3)->values(),
         ]);
     }
 }

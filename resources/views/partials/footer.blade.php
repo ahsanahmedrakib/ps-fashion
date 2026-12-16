@@ -43,9 +43,9 @@
                 <div>
                     <h2 class="text-[0.68rem] font-bold tracking-[0.2em] text-gold-300 uppercase">Gallery</h2>
                     <ul class="mt-5 space-y-3 text-sm">
-                        @foreach (collect(config('site.products'))->where('nav', true) as $product)
+                        @foreach ($galleryProducts as $product)
                             <li>
-                                <a href="{{ route('products.show', $product['slug']) }}" class="transition hover:text-white">{{ $product['name'] }}</a>
+                                <a href="{{ route('products.show', $product->slug) }}" class="transition hover:text-white">{{ $product->name }}</a>
                             </li>
                         @endforeach
                         <li><a href="{{ route('sustainability') }}" class="transition hover:text-white">Sustainability</a></li>
@@ -77,7 +77,7 @@
         </div>
 
         <div class="shell flex flex-col gap-3 py-5 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {{ date('Y') }} {{ rtrim(config('site.name'), '.') }}. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} {{ rtrim(config('site.name'), '.') }}. All rights reserved. <a href="{{ route('admin.login') }}" class="ml-1 transition hover:text-white">Admin</a></p>
             <p>
                 Design &amp; Development by <a href="https://bct.com.bd" target="_blank" class="font-semibold text-gold-300/80 transition hover:text-gold-300">Bismillah Computer &amp; Technology</a>
             </p>

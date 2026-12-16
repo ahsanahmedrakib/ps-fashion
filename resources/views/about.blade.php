@@ -6,7 +6,6 @@
 @section('content')
     @php
         $stats = config('site.stats');
-        $management = collect(config('site.management'))->take(4);
         $certifications = config('site.certifications');
 
         $pages = [
@@ -193,10 +192,16 @@
             <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($management as $member)
                     <div class="reveal reveal-up overflow-hidden rounded-xl border border-line bg-cream text-center" style="--reveal-delay: {{ $loop->index * 60 }}ms">
-                        <img src="{{ asset($member['image']) }}" alt="{{ $member['name'] }}, {{ $member['role'] }}" loading="lazy" class="aspect-[4/5] w-full bg-white object-cover object-top">
+                        @if ($member->image_url)
+                            <img src="{{ $member->image_url }}" alt="{{ $member->name }}, {{ $member->designation }}" loading="lazy" class="aspect-[4/5] w-full bg-white object-cover object-top">
+                        @else
+                            <div class="grid aspect-[4/5] w-full place-items-center bg-brand-900">
+                                <span class="font-display text-5xl text-gold-300/80">{{ $member->initials }}</span>
+                            </div>
+                        @endif
                         <div class="p-6">
-                            <h3 class="font-display text-lg font-medium text-ink">{{ $member['name'] }}</h3>
-                            <p class="mt-1 text-[0.64rem] font-bold tracking-[0.12em] text-gold-600 uppercase">{{ $member['role'] }}</p>
+                            <h3 class="font-display text-lg font-medium text-ink">{{ $member->name }}</h3>
+                            <p class="mt-1 text-[0.64rem] font-bold tracking-[0.12em] text-gold-600 uppercase">{{ $member->designation }}</p>
                         </div>
                     </div>
                 @endforeach

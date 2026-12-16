@@ -2,6 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\Product;
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,7 +25,22 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         if ($this->app->environment('production')) {
-            \Illuminate\Support\Facades\URL::forceScheme('https');
+            URL::forceScheme('https');
         }
+
+        Gate::define('manage-admins', fn (User $user): bool => $user->isSuperadmin());
+        Gate::define('delete-content', fn (User $user): bool => $user->isSuperadmin());
+
+        View::composer(['partials.header', 'partials.footer'], function ($view): void {
+            $view->with(
+                'galleryProducts',
+                Product::query()
+                    ->where('show_in_nav', true)
+                    ->where('is_active', true)
+                    ->orderBy('sort_order')
+                    ->orderBy('name')
+                    ->get()
+            );
+        });
     }
 }

@@ -2,7 +2,6 @@
     $navLink = 'nav-link inline-flex items-center gap-1 py-2 text-[0.68rem] font-bold tracking-[0.13em] uppercase transition-colors';
     $navActive = 'text-brand-900 is-active';
     $navIdle = 'text-brand-600 hover:text-brand-900';
-    $galleryProducts = collect(config('site.products'))->where('nav', true);
 @endphp
 
 <header data-header class="site-header sticky top-0 z-50 border-b border-line/60 bg-paper/95">
@@ -93,15 +92,17 @@
                         <div class="grid gap-1">
                             @foreach ($galleryProducts as $product)
                                 <a
-                                    href="{{ route('products.show', $product['slug']) }}"
+                                    href="{{ route('products.show', $product->slug) }}"
                                     class="group flex items-center gap-3 rounded-md p-2 transition hover:bg-paper"
                                 >
-                                    <span class="h-11 w-14 shrink-0 overflow-hidden rounded-sm">
-                                        <img src="{{ asset($product['image']) }}" alt="" loading="lazy" class="h-full w-full object-cover">
+                                    <span class="h-11 w-14 shrink-0 overflow-hidden rounded-sm bg-paper-deep">
+                                        @if ($product->cover_url)
+                                            <img src="{{ $product->cover_url }}" alt="" loading="lazy" class="h-full w-full object-cover">
+                                        @endif
                                     </span>
                                     <span class="min-w-0 flex-1">
-                                        <span class="block text-[0.8rem] font-semibold text-brand-800">{{ $product['name'] }}</span>
-                                        <span class="block truncate text-[0.68rem] text-slate-400">{{ implode(', ', array_slice($product['children'], 0, 3)) }}</span>
+                                        <span class="block text-[0.8rem] font-semibold text-brand-800">{{ $product->name }}</span>
+                                        <span class="block truncate text-[0.68rem] text-slate-400">{{ implode(', ', array_slice($product->children ?? [], 0, 3)) }}</span>
                                     </span>
                                     <x-icon name="arrow-right" class="h-4 w-4 shrink-0 text-gold-500 transition group-hover:translate-x-0.5" />
                                 </a>
@@ -175,7 +176,7 @@
                     </summary>
                     <div class="flex flex-col gap-1 px-4 pb-4">
                         @foreach ($galleryProducts as $product)
-                            <a href="{{ route('products.show', $product['slug']) }}" class="rounded-sm bg-white px-3 py-2 text-xs font-medium text-brand-600">{{ $product['name'] }}</a>
+                            <a href="{{ route('products.show', $product->slug) }}" class="rounded-sm bg-white px-3 py-2 text-xs font-medium text-brand-600">{{ $product->name }}</a>
                         @endforeach
                     </div>
                 </details>

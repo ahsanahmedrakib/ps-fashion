@@ -5,7 +5,6 @@
 
 @section('content')
     @php
-        $services = config('site.services');
         $process = config('site.process');
     @endphp
 
@@ -40,19 +39,16 @@
             <div class="mt-12 space-y-0">
                 @foreach ($services as $service)
                     <article
-                        id="{{ \Illuminate\Support\Str::slug($service['title']) }}"
+                        id="{{ \Illuminate\Support\Str::slug($service->title) }}"
                         class="reveal reveal-up group grid scroll-mt-24 gap-6 border-t border-line py-8 sm:gap-8 sm:py-10 lg:grid-cols-[0.16fr_0.9fr_0.6fr] lg:items-center"
                     >
                         <div class="flex items-center gap-4">
                             <span class="font-display text-2xl text-gold-500">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                            <span class="grid h-11 w-11 place-items-center rounded-full border border-line bg-white text-brand-700 transition group-hover:border-gold-400 group-hover:bg-gold-400 group-hover:text-brand-950">
-                                <x-icon :name="$service['icon']" class="h-5 w-5" />
-                            </span>
                         </div>
 
                         <div>
-                            <h3 class="font-display text-2xl font-medium text-ink sm:text-3xl">{{ $service['title'] }}</h3>
-                            <p class="mt-3 max-w-xl text-sm leading-relaxed text-slate-500">{{ $service['description'] }}</p>
+                            <h3 class="font-display text-2xl font-medium text-ink sm:text-3xl">{{ $service->title }}</h3>
+                            <p class="mt-3 max-w-xl text-sm leading-relaxed text-slate-500">{{ $service->description }}</p>
                             <a href="{{ route('contact') }}" class="mt-4 inline-flex items-center gap-2 text-[0.7rem] font-bold tracking-[0.12em] text-brand-700 uppercase transition hover:text-gold-600">
                                 Discuss this service
                                 <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
@@ -60,8 +56,10 @@
                         </div>
 
                         <div class="order-first lg:order-none">
-                            <div class="overflow-hidden rounded-sm">
-                                <img src="{{ asset($service['image']) }}" alt="{{ $service['title'] }} at {{ config('site.name') }}" loading="lazy" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                            <div class="overflow-hidden rounded-sm bg-paper-deep">
+                                @if ($service->cover_url)
+                                    <img src="{{ $service->cover_url }}" alt="{{ $service->title }} at {{ config('site.name') }}" loading="lazy" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                                @endif
                             </div>
                         </div>
                     </article>
