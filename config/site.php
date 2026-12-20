@@ -10,7 +10,7 @@ return [
     'phone' => '01735 355 077',
     'phone_href' => '+8801735355077',
     'whatsapp' => '+8801735355077',
-    'hours' => 'Saturday - Thursday: 9AM - 7PM (UTC +06:00)',
+    'hours' => 'Monday - Saturday: 9AM - 7PM (UTC +06:00)',
     'founded' => 2011,
 
     'socials' => [
@@ -24,7 +24,7 @@ return [
         'title' => 'Apparel sourcing, designed around your brand.',
         'description' => 'We are your on-the-ground buying office in Bangladesh - connecting ambitious labels with the right vendors, developing product with care and delivering collections the world can trust.',
         'image' => 'images/capabilities/showroom.jpg',
-        'secondary_image' => 'images/office/office-1.jpeg',
+        'secondary_image' => 'images/office/office-26.jpeg',
         'primary_label' => 'Start a conversation',
         'primary_url' => '/contact',
         'secondary_label' => 'Explore our work',
@@ -541,7 +541,7 @@ return [
             'label' => 'Head Office',
             'city' => 'Dhaka',
             'country' => 'Bangladesh',
-            'address' => '6th Floor, House #20, Road #10, Sector #6, Uttara, Dhaka',
+            'address' => '6th Floor, House #20, Road #10, Sector #6, Uttara, Dhaka - 1230',
             'roles' => ['Merchandising', 'Design & Development', 'Sourcing'],
             'map' => 'Uttara, Dhaka, Bangladesh',
             'icon' => 'office',
