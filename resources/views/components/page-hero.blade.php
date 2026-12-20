@@ -51,11 +51,11 @@
                 <img
                     src="{{ asset($image) }}"
                     alt=""
-                    class="aspect-[4/3] w-full object-cover"
+                    class="aspect-4/3 w-full object-cover"
                     loading="eager"
                     decoding="async"
                 >
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-950/45 via-transparent to-transparent"></div>
+                <div class="absolute inset-0 bg-linear-to-t from-brand-950/45 via-transparent to-transparent"></div>
             </div>
             <span class="absolute -bottom-5 left-5 inline-flex items-center gap-2 bg-gold-400 px-4 py-2 text-[0.64rem] font-bold tracking-[0.16em] text-brand-950 uppercase shadow-gold">
                 {{ config('site.tagline') }}

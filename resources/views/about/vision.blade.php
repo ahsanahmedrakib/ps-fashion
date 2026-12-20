@@ -102,7 +102,7 @@
 
             <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($goals as $goal)
-                    <div class="reveal reveal-up rounded-xl border border-white/10 bg-white/[0.03] p-6 text-center" style="--reveal-delay: {{ $loop->index * 60 }}ms">
+                    <div class="reveal reveal-up rounded-xl border border-white/10 bg-white/3 p-6 text-center" style="--reveal-delay: {{ $loop->index * 60 }}ms">
                         <p class="font-display text-4xl leading-none text-gold-300">{{ $goal['value'] }}{{ $goal['suffix'] }}</p>
                         <p class="mt-3 text-xs leading-relaxed text-white/55">{{ $goal['label'] }}</p>
                     </div>

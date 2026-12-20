@@ -57,7 +57,7 @@
             <div class="reveal reveal-left">
                 <div class="grid grid-cols-5 gap-3">
                     <div class="col-span-3 overflow-hidden rounded-sm">
-                        <img src="{{ asset('images/capabilities/development.jpg') }}" alt="Product development process at PS Fashion Avenue BD" loading="lazy" class="aspect-[3/4] w-full object-cover">
+                        <img src="{{ asset('images/capabilities/development.jpg') }}" alt="Product development process at PS Fashion Avenue BD" loading="lazy" class="aspect-3/4 w-full object-cover">
                     </div>
                     <div class="col-span-2 space-y-3">
                         <div class="overflow-hidden rounded-sm">

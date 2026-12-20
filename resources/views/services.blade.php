@@ -55,10 +55,10 @@
                             </a>
                         </div>
 
-                        <div class="order-first lg:order-none">
+                        <div class="order-first lg:order-0">
                             <div class="overflow-hidden rounded-sm bg-paper-deep">
                                 @if ($service->cover_url)
-                                    <img src="{{ $service->cover_url }}" alt="{{ $service->title }} at {{ config('site.name') }}" loading="lazy" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                                    <img src="{{ $service->cover_url }}" alt="{{ $service->title }} at {{ config('site.name') }}" loading="lazy" class="aspect-16/10 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
                                 @endif
                             </div>
                         </div>

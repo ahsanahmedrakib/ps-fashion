@@ -40,13 +40,13 @@
                     <article class="reveal reveal-up overflow-hidden rounded-xl border border-line bg-cream" style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
                         <div class="relative overflow-hidden bg-white">
                             @if ($member->image_url)
-                                <img src="{{ $member->image_url }}" alt="{{ $member->name }}, {{ $member->designation }}" loading="lazy" class="aspect-[4/5] w-full object-cover object-top">
+                                <img src="{{ $member->image_url }}" alt="{{ $member->name }}, {{ $member->designation }}" loading="lazy" class="aspect-4/5 w-full object-cover object-top">
                             @else
-                                <div class="grid aspect-[4/5] w-full place-items-center bg-brand-900">
+                                <div class="grid aspect-4/5 w-full place-items-center bg-brand-900">
                                     <span class="font-display text-6xl text-gold-300/80">{{ $member->initials }}</span>
                                 </div>
                             @endif
-                            <div class="absolute inset-0 bg-gradient-to-t from-brand-950/40 to-transparent"></div>
+                            <div class="absolute inset-0 bg-linear-to-t from-brand-950/40 to-transparent"></div>
                         </div>
                         <div class="p-7">
                             <h3 class="font-display text-xl font-medium text-ink">{{ $member->name }}</h3>
@@ -77,7 +77,7 @@
 
             <div class="space-y-4">
                 @foreach ($practices as [$icon, $title, $description])
-                    <div class="reveal reveal-up flex items-start gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-6" style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                    <div class="reveal reveal-up flex items-start gap-4 rounded-xl border border-white/10 bg-white/3 p-6" style="--reveal-delay: {{ $loop->index * 70 }}ms">
                         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold-400/15 text-gold-300">
                             <x-icon :name="$icon" class="h-5 w-5" />
                         </span>

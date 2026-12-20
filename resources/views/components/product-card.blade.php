@@ -5,7 +5,7 @@
     class="product-card group block focus-visible:outline-none"
     aria-label="{{ $product->name }} - view product category"
 >
-    <div class="product-media relative aspect-[4/5] overflow-hidden rounded-sm bg-paper-deep">
+    <div class="product-media relative aspect-4/5 overflow-hidden rounded-sm bg-paper-deep">
         @if ($product->cover_url)
             <img
                 src="{{ $product->cover_url }}"
@@ -15,7 +15,7 @@
                 class="h-full w-full object-cover"
             >
         @endif
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/75 via-brand-950/5 to-transparent"></div>
+        <div class="absolute inset-0 bg-linear-to-t from-brand-950/75 via-brand-950/5 to-transparent"></div>
 
         <span class="absolute top-3 left-3 font-display text-sm text-white/80">
             {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}

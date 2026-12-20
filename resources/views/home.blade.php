@@ -18,7 +18,7 @@
     {{-- Hero --}}
     <section class="relative isolate overflow-hidden bg-brand-950">
         <div class="pointer-events-none absolute inset-0 pattern-grid opacity-50"></div>
-        <div class="pointer-events-none absolute -top-40 right-0 h-[34rem] w-[34rem] rounded-full bg-gold-500/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -top-40 right-0 h-136 w-136 rounded-full bg-gold-500/10 blur-3xl"></div>
         <div class="pointer-events-none absolute bottom-0 -left-20 h-80 w-80 rounded-full bg-ember-500/10 blur-3xl"></div>
 
         <div class="shell relative grid items-center gap-14 py-16 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12 lg:py-24">
@@ -65,11 +65,11 @@
                     <img
                         src="{{ asset($hero['image']) }}"
                         alt="A curated showroom of garments in development"
-                        class="aspect-[4/5] w-full object-cover"
+                        class="aspect-4/5 w-full object-cover"
                         loading="eager"
                         decoding="async"
                     >
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-950/50 via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 bg-linear-to-t from-brand-950/50 via-transparent to-transparent"></div>
                 </div>
 
                 <div class="absolute bottom-8 left-0 z-20 w-[46%] overflow-hidden rounded-sm border-[6px] border-cream shadow-2xl">
@@ -205,7 +205,7 @@
                         class="reveal reveal-up product-card group {{ $loop->first ? 'col-span-2 row-span-2' : '' }}"
                         style="--reveal-delay: {{ $loop->index * 60 }}ms"
                     >
-                        <div class="product-media relative overflow-hidden rounded-sm bg-paper-deep {{ $loop->first ? 'aspect-[4/4.4] lg:aspect-auto lg:h-full' : 'aspect-[4/5]' }}">
+                        <div class="product-media relative overflow-hidden rounded-sm bg-paper-deep {{ $loop->first ? 'aspect-[4/4.4] lg:aspect-auto lg:h-full' : 'aspect-4/5' }}">
                             @if ($product->cover_url)
                                 <img
                                     src="{{ $product->cover_url }}"
@@ -214,7 +214,7 @@
                                     class="h-full w-full object-cover"
                                 >
                             @endif
-                            <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-brand-950/5 to-transparent"></div>
+                            <div class="absolute inset-0 bg-linear-to-t from-brand-950/80 via-brand-950/5 to-transparent"></div>
                             <span class="absolute top-3 left-3 font-display text-sm text-white/80">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <span class="product-arrow absolute top-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-brand-900 backdrop-blur">
                                 <x-icon name="arrow-up-right" class="h-4 w-4" />
@@ -241,10 +241,10 @@
                         src="{{ asset('images/office/office-3.jpeg') }}"
                         alt="The PS Fashion Avenue team at work inside the office"
                         loading="lazy"
-                        class="aspect-[4/5] w-full object-cover"
+                        class="aspect-4/5 w-full object-cover"
                     >
                 </div>
-                <div class="absolute -bottom-6 -right-4 max-w-[15rem] rounded-sm bg-brand-950 p-6 text-white shadow-2xl">
+                <div class="absolute -bottom-6 -right-4 max-w-60 rounded-sm bg-brand-950 p-6 text-white shadow-2xl">
                     <p class="font-display text-4xl leading-none text-gold-300">1%</p>
                     <p class="mt-2 text-[0.66rem] font-bold tracking-[0.14em] text-white/50 uppercase">Rework tolerance</p>
                     <p class="mt-3 text-xs leading-relaxed text-white/60">A culture of getting it right before it ships.</p>
@@ -404,9 +404,9 @@
                         src="{{ asset('images/sustainability/planet.jpg') }}"
                         alt="A forest landscape representing responsible sourcing"
                         loading="lazy"
-                        class="aspect-[5/4] w-full object-cover"
+                        class="aspect-5/4 w-full object-cover"
                     >
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-950/50 to-transparent"></div>
+                    <div class="absolute inset-0 bg-linear-to-t from-brand-950/50 to-transparent"></div>
                     <div class="absolute bottom-5 left-5 right-5 rounded-sm bg-cream/95 p-4 backdrop-blur">
                         <p class="font-display text-lg leading-snug text-brand-900">
                             "The best collections are the ones you can stand behind."

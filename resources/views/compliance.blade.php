@@ -74,7 +74,7 @@
 
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 @foreach ($certifications as $certification)
-                    <div class="reveal reveal-up rounded-lg border border-white/10 bg-white/[0.03] px-3 py-4 text-center" style="--reveal-delay: {{ ($loop->index % 6) * 50 }}ms">
+                    <div class="reveal reveal-up rounded-lg border border-white/10 bg-white/3 px-3 py-4 text-center" style="--reveal-delay: {{ ($loop->index % 6) * 50 }}ms">
                         <p class="text-sm font-bold text-gold-300">{{ $certification['short'] }}</p>
                         <p class="mt-1 text-[0.58rem] leading-tight text-white/40">{{ $certification['name'] }}</p>
                     </div>

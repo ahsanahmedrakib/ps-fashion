@@ -3,7 +3,7 @@
     'label' => null,
     'current' => null,
     'hint' => null,
-    'tileClass' => 'aspect-[16/10] w-full max-w-xs rounded-md',
+    'tileClass' => 'aspect-16/10 w-full max-w-xs rounded-md',
     'imgClass' => 'object-cover',
 ])
 

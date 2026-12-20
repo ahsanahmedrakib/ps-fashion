@@ -4,7 +4,7 @@
 @section('heading', 'Dashboard')
 
 @section('content')
-    <div class="mb-8 rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 p-7 text-white sm:p-9">
+    <div class="mb-8 rounded-2xl border border-brand-200 bg-linear-to-br from-brand-950 via-brand-900 to-brand-800 p-7 text-white sm:p-9">
         <span class="text-[0.65rem] font-bold tracking-[0.22em] text-gold-300 uppercase">Welcome back, {{ request()->user()->name }}</span>
         <h2 class="mt-3 max-w-xl font-display text-3xl leading-tight font-medium text-white sm:text-4xl">Everything your website shows, managed from one place.</h2>
         <p class="mt-3 max-w-2xl text-sm leading-relaxed text-white/55">Update products, services and management team below. Changes appear on the public website immediately.</p>

@@ -32,14 +32,14 @@
         </div>
     </div>
 
-    <div class="shell flex min-h-[5.5rem] items-center justify-between gap-4">
+    <div class="shell flex min-h-22 items-center justify-between gap-4">
         <a href="{{ route('home') }}" class="group flex shrink-0 items-center" aria-label="{{ config('site.name') }} home">
             <img
                 src="{{ asset('images/ps-fashion-logo.png') }}"
                 alt="{{ config('site.name') }} - {{ config('site.tagline') }}"
                 width="700"
                 height="442"
-                class="h-14 w-auto transition duration-500 group-hover:scale-[1.015] sm:h-[4.25rem]"
+                class="h-14 w-auto transition duration-500 group-hover:scale-[1.015] sm:h-17"
             >
         </a>
 
@@ -62,6 +62,8 @@
                             ['Company Profile', route('about.profile'), 'office', 'about.profile'],
                             ['Vision', route('about.vision'), 'target', 'about.vision'],
                             ['MD\'s Message', route('about.message'), 'quote', 'about.message'],
+                            ['Chairman\'s Message', route('about.chairman-message'), 'award', 'about.chairman-message'],
+                            ['Director\'s Message', route('about.director-message'), 'briefcase', 'about.director-message'],
                             ['Our Management', route('about.management'), 'users', 'about.management'],
                             ['Sister Concern', route('about.sister-concern'), 'globe', 'about.sister-concern'],
                             ['Video', route('about.video'), 'play', 'about.video'],
@@ -87,7 +89,7 @@
                     <x-icon name="chevron-down" class="h-3 w-3" />
                 </a>
 
-                <div class="mega-menu absolute top-full left-1/2 z-50 w-[430px] max-w-[calc(100vw-3rem)] pt-4">
+                <div class="mega-menu absolute top-full left-1/2 z-50 w-107.5 max-w-[calc(100vw-3rem)] pt-4">
                     <div class="rounded-lg border border-line bg-white p-3 shadow-2xl">
                         <div class="grid gap-1">
                             @foreach ($galleryProducts as $product)
@@ -158,6 +160,8 @@
                             ['Company Profile', route('about.profile'), 'about.profile'],
                             ['Vision', route('about.vision'), 'about.vision'],
                             ['MD\'s Message', route('about.message'), 'about.message'],
+                            ['Chairman\'s Message', route('about.chairman-message'), 'about.chairman-message'],
+                            ['Director\'s Message', route('about.director-message'), 'about.director-message'],
                             ['Our Management', route('about.management'), 'about.management'],
                             ['Sister Concern', route('about.sister-concern'), 'about.sister-concern'],
                             ['Video', route('about.video'), 'about.video'],

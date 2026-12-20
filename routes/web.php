@@ -11,6 +11,8 @@ Route::get('/about', [SiteController::class, 'about'])->name('about');
 Route::view('/about/company-profile', 'about.company-profile')->name('about.profile');
 Route::view('/about/vision', 'about.vision')->name('about.vision');
 Route::view('/about/md-message', 'about.message')->name('about.message');
+Route::view('/about/chairman-message', 'about.chairman-message')->name('about.chairman-message');
+Route::view('/about/director-message', 'about.director-message')->name('about.director-message');
 Route::get('/about/management', [SiteController::class, 'management'])->name('about.management');
 Route::view('/about/sister-concern', 'about.sister-concern')->name('about.sister-concern');
 Route::view('/about/video', 'about.video')->name('about.video');

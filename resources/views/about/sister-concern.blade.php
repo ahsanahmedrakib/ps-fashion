@@ -181,7 +181,7 @@
         <div class="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div class="reveal reveal-left relative">
                 <div class="overflow-hidden rounded-sm">
-                    <img src="{{ asset('images/sister-concern/sewing-facility.jpg') }}" alt="Krishnachura Fashions Ltd. knitwear sewing floor" loading="lazy" class="aspect-[4/5] w-full object-cover">
+                    <img src="{{ asset('images/sister-concern/sewing-facility.jpg') }}" alt="Krishnachura Fashions Ltd. knitwear sewing floor" loading="lazy" class="aspect-4/5 w-full object-cover">
                 </div>
                 <div class="absolute -right-4 -bottom-4 h-28 w-28 rounded-sm border border-gold-400/50"></div>
                 <div class="absolute bottom-6 left-6 rounded-sm bg-brand-950/90 px-4 py-3 text-white backdrop-blur">
@@ -261,8 +261,8 @@
                         <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                             @foreach ($group['images'] as $image)
                                 <figure class="group relative overflow-hidden rounded-sm">
-                                    <img src="{{ asset($image[0]) }}" alt="{{ $image[1] }} at Krishnachura Fashions Ltd." loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
-                                    <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/85 via-brand-950/30 to-transparent p-3 text-xs font-medium text-white">{{ $image[1] }}</figcaption>
+                                    <img src="{{ asset($image[0]) }}" alt="{{ $image[1] }} at Krishnachura Fashions Ltd." loading="lazy" class="aspect-4/3 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                                    <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-brand-950/85 via-brand-950/30 to-transparent p-3 text-xs font-medium text-white">{{ $image[1] }}</figcaption>
                                 </figure>
                             @endforeach
                         </div>
@@ -289,7 +289,7 @@
                 @foreach ($welfareGallery as $image)
                     <figure class="reveal reveal-up group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ $loop->index * 60 }}ms">
                         <img src="{{ asset($image[0]) }}" alt="{{ $image[1] }} at Krishnachura Fashions Ltd." loading="lazy" class="aspect-square w-full object-cover transition duration-700 group-hover:scale-[1.04]">
-                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/85 to-transparent p-3 text-xs font-medium text-white">{{ $image[1] }}</figcaption>
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-brand-950/85 to-transparent p-3 text-xs font-medium text-white">{{ $image[1] }}</figcaption>
                     </figure>
                 @endforeach
             </div>
@@ -350,7 +350,7 @@
                 <iframe
                     title="Krishnachura Fashions Ltd. location on Google Maps"
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4371.951395883139!2d90.51121807592641!3d23.690244091082615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b708a130aef5%3A0x43c9242021050391!2sKrishnachura%20Fashions%20Ltd!5e1!3m2!1sen!2sbd!4v1796102870228!5m2!1sen!2sbd"
-                    class="h-[340px] w-full rounded-lg sm:h-[420px]"
+                    class="h-85 w-full rounded-lg sm:h-105"
                     style="border:0;"
                     loading="lazy"
                     allowfullscreen

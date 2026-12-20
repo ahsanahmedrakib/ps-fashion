@@ -208,7 +208,7 @@
                     <iframe
                         title="PS Fashion Avenue BD location on Google Maps"
                         src="https://maps.google.com/maps?q=23.87210739598447,90.402436204104&z=17&t=k&output=embed"
-                        class="h-[340px] w-full rounded-lg sm:h-[420px]"
+                        class="h-85 w-full rounded-lg sm:h-105"
                         style="border:0;"
                         loading="lazy"
                         allowfullscreen
@@ -220,7 +220,7 @@
             <div class="reveal reveal-up mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 @foreach (['office-18', 'office-19', 'office-20'] as $image)
                     <div class="group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ $loop->index * 60 }}ms">
-                        <img src="{{ asset('images/office/'.$image.'.jpeg') }}" alt="Inside the PS Fashion Avenue sourcing office in Dhaka" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                        <img src="{{ asset('images/office/'.$image.'.jpeg') }}" alt="Inside the PS Fashion Avenue sourcing office in Dhaka" loading="lazy" class="aspect-4/3 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
                     </div>
                 @endforeach
             </div>

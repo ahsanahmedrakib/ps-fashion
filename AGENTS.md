@@ -21,6 +21,17 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Use descriptive names for variables and methods. For example, `isRegisteredForDiscounts`, not `discount()`.
 - Check for existing components to reuse before writing a new one.
 
+## Tailwind CSS
+
+- Always use Tailwind v4 canonical class names in Blade views (`resources/views/**/*.blade.php`). Never introduce non-canonical utilities; prefer the shortest canonical form the v4 compiler emits:
+  - `bg-linear-to-*` (not `bg-gradient-to-*`)
+  - `aspect-4/5` (not `aspect-[4/5]`)
+  - numeric spacing from the scale, e.g. `h-85`, `min-h-22`, `sm:h-17` (not arbitrary values that match the scale)
+  - `bg-white/3` (not `bg-white/[0.03]`)
+  - `shrink-0` / `grow` (not `flex-shrink-0` / `flex-grow`)
+  - `text-ellipsis` (not `overflow-ellipsis`)
+- Arbitrary values are only allowed when no scale value exists. When unsure, the Tailwind v4 compiler canonicalizer (`ds.canonicalizeCandidates` from the `tailwindcss` package) is the source of truth.
+
 ## Verification Scripts
 
 - Do not create verification scripts or tinker when tests cover that functionality and prove they work. Unit and feature tests are more important.

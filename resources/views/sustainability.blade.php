@@ -33,7 +33,7 @@
             <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($pillars as $pillar)
                     <div class="reveal reveal-up group overflow-hidden rounded-xl border border-line bg-cream" style="--reveal-delay: {{ $loop->index * 70 }}ms">
-                        <div class="zoom-media aspect-[16/11] overflow-hidden">
+                        <div class="zoom-media aspect-16/11 overflow-hidden">
                             <img src="{{ asset($pillar['image']) }}" alt="{{ $pillar['title'] }}" loading="lazy" class="h-full w-full object-cover">
                         </div>
                         <div class="p-6">
@@ -61,7 +61,7 @@
 
             <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($goals as $goal)
-                    <div class="reveal reveal-up rounded-xl border border-white/10 bg-white/[0.03] p-7 text-center" style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                    <div class="reveal reveal-up rounded-xl border border-white/10 bg-white/3 p-7 text-center" style="--reveal-delay: {{ $loop->index * 70 }}ms">
                         <p
                             class="counter font-display text-5xl leading-none text-gold-300"
                             data-counter="{{ $goal['value'] }}"
@@ -107,7 +107,7 @@
 
             <div class="reveal reveal-right">
                 <div class="overflow-hidden rounded-sm">
-                    <img src="{{ asset('images/sustainability/cotton.jpg') }}" alt="Folded knitwear representing responsible cotton sourcing" loading="lazy" class="aspect-[4/5] w-full object-cover">
+                    <img src="{{ asset('images/sustainability/cotton.jpg') }}" alt="Folded knitwear representing responsible cotton sourcing" loading="lazy" class="aspect-4/5 w-full object-cover">
                 </div>
             </div>
         </div>

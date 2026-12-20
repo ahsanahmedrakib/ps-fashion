@@ -40,7 +40,7 @@
             <div class="reveal reveal-left relative">
                 <div class="grid grid-cols-5 gap-3">
                     <div class="col-span-3 overflow-hidden rounded-sm">
-                        <img src="{{ asset('images/office/office-5.jpeg') }}" alt="The PS Fashion Avenue merchandising team at work in the office" loading="lazy" class="aspect-[3/4] w-full object-cover">
+                        <img src="{{ asset('images/office/office-5.jpeg') }}" alt="The PS Fashion Avenue merchandising team at work in the office" loading="lazy" class="aspect-3/4 w-full object-cover">
                     </div>
                     <div class="col-span-2 space-y-3">
                         <div class="overflow-hidden rounded-sm">
@@ -142,7 +142,7 @@
             </div>
 
             <div class="mt-12 grid gap-5 lg:grid-cols-2">
-                <div class="reveal reveal-up rounded-xl border border-white/10 bg-white/[0.03] p-7 sm:p-9">
+                <div class="reveal reveal-up rounded-xl border border-white/10 bg-white/3 p-7 sm:p-9">
                     <span class="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-gold-300">
                         <x-icon name="target" class="h-5 w-5" />
                     </span>
@@ -193,9 +193,9 @@
                 @foreach ($management as $member)
                     <div class="reveal reveal-up overflow-hidden rounded-xl border border-line bg-cream text-center" style="--reveal-delay: {{ $loop->index * 60 }}ms">
                         @if ($member->image_url)
-                            <img src="{{ $member->image_url }}" alt="{{ $member->name }}, {{ $member->designation }}" loading="lazy" class="aspect-[4/5] w-full bg-white object-cover object-top">
+                            <img src="{{ $member->image_url }}" alt="{{ $member->name }}, {{ $member->designation }}" loading="lazy" class="aspect-4/5 w-full bg-white object-cover object-top">
                         @else
-                            <div class="grid aspect-[4/5] w-full place-items-center bg-brand-900">
+                            <div class="grid aspect-4/5 w-full place-items-center bg-brand-900">
                                 <span class="font-display text-5xl text-gold-300/80">{{ $member->initials }}</span>
                             </div>
                         @endif
@@ -213,8 +213,8 @@
     <section class="section bg-cream">
         <div class="shell grid gap-5 lg:grid-cols-2">
             <a href="{{ route('about.sister-concern') }}" class="reveal reveal-up group relative overflow-hidden rounded-2xl">
-                <img src="{{ asset('images/sister-concern/factory-building.jpg') }}" alt="Krishnachura Fashions Ltd. factory building" loading="lazy" class="h-[340px] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent"></div>
+                <img src="{{ asset('images/sister-concern/factory-building.jpg') }}" alt="Krishnachura Fashions Ltd. factory building" loading="lazy" class="h-85 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                <div class="absolute inset-0 bg-linear-to-t from-brand-950/90 via-brand-950/40 to-transparent"></div>
                 <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
                     <span class="eyebrow eyebrow-light">Sister concern</span>
                     <h2 class="mt-3 font-display text-2xl font-medium text-white sm:text-3xl">Our sister concern in knitwear.</h2>
@@ -226,8 +226,8 @@
             </a>
 
             <a href="{{ route('about.video') }}" class="reveal reveal-up group relative overflow-hidden rounded-2xl" style="--reveal-delay: 80ms">
-                <img src="{{ asset('images/capabilities/showroom.jpg') }}" alt="Inside the PS Fashion Avenue showroom" loading="lazy" class="h-[340px] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/40 to-transparent"></div>
+                <img src="{{ asset('images/capabilities/showroom.jpg') }}" alt="Inside the PS Fashion Avenue showroom" loading="lazy" class="h-85 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                <div class="absolute inset-0 bg-linear-to-t from-brand-950/90 via-brand-950/40 to-transparent"></div>
                 <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
                     <span class="eyebrow eyebrow-light">Company film</span>
                     <h2 class="mt-3 font-display text-2xl font-medium text-white sm:text-3xl">See how a collection comes together.</h2>

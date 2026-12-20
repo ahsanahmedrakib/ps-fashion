@@ -27,8 +27,8 @@
         <div class="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div class="reveal reveal-left">
                 <div class="relative overflow-hidden rounded-sm">
-                    <img src="{{ asset('images/team/proshad-kumar-saha-md.jpeg') }}" alt="Proshad Kumar Saha, Managing Director of PS Fashion Avenue BD" loading="lazy" class="aspect-[4/5] w-full object-cover object-top">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-950/50 to-transparent"></div>
+                    <img src="{{ asset('images/team/proshad-kumar-saha-md.jpeg') }}" alt="Proshad Kumar Saha, Managing Director of PS Fashion Avenue BD" loading="lazy" class="aspect-4/5 w-full object-cover object-top">
+                    <div class="absolute inset-0 bg-linear-to-t from-brand-950/50 to-transparent"></div>
                 </div>
                 <div class="mt-5 rounded-sm border border-line bg-cream p-5">
                     <p class="font-display text-2xl text-ink">Proshad Kumar Saha</p>

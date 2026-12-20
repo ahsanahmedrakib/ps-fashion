@@ -34,8 +34,8 @@
     <section class="section paper-texture">
         <div class="shell">
             <div class="reveal reveal-up relative overflow-hidden rounded-2xl">
-                <img src="{{ asset('images/capabilities/showroom.jpg') }}" alt="Inside the PS Fashion Avenue showroom" loading="lazy" class="h-[380px] w-full object-cover sm:h-[520px]">
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/45 to-brand-950/10"></div>
+                <img src="{{ asset('images/capabilities/showroom.jpg') }}" alt="Inside the PS Fashion Avenue showroom" loading="lazy" class="h-95 w-full object-cover sm:h-130">
+                <div class="absolute inset-0 bg-linear-to-t from-brand-950/90 via-brand-950/45 to-brand-950/10"></div>
 
                 <div class="absolute inset-0 flex flex-col justify-between p-7 sm:p-12">
                     <span class="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[0.62rem] font-bold tracking-[0.16em] text-white/75 uppercase backdrop-blur">
@@ -107,8 +107,8 @@
             <div class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 @foreach ($stills as [$image, $label])
                     <div class="reveal reveal-up group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ $loop->index * 50 }}ms">
-                        <img src="{{ asset($image) }}" alt="{{ $label }}" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/70 to-transparent"></div>
+                        <img src="{{ asset($image) }}" alt="{{ $label }}" loading="lazy" class="aspect-4/5 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                        <div class="absolute inset-0 bg-linear-to-t from-brand-950/70 to-transparent"></div>
                         <p class="absolute bottom-3 left-3 text-[0.62rem] font-bold tracking-[0.12em] text-white uppercase">{{ $label }}</p>
                     </div>
                 @endforeach

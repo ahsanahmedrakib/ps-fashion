@@ -56,7 +56,7 @@
             </div>
 
             <div class="reveal reveal-right overflow-hidden rounded-sm">
-                <img src="{{ asset('images/office/office-10.jpeg') }}" alt="The PS Fashion Avenue team collaborating in the office" loading="lazy" class="aspect-[5/4] w-full object-cover">
+                <img src="{{ asset('images/office/office-10.jpeg') }}" alt="The PS Fashion Avenue team collaborating in the office" loading="lazy" class="aspect-5/4 w-full object-cover">
             </div>
         </div>
     </section>
@@ -79,7 +79,7 @@
             <div class="mt-9 grid grid-cols-2 gap-3 lg:grid-cols-3">
                 @foreach (['office-11', 'office-12', 'office-13', 'office-14', 'office-15', 'office-16'] as $image)
                     <div class="reveal reveal-up group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
-                        <img src="{{ asset('images/office/'.$image.'.jpeg') }}" alt="Inside the PS Fashion Avenue office in Dhaka" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                        <img src="{{ asset('images/office/'.$image.'.jpeg') }}" alt="Inside the PS Fashion Avenue office in Dhaka" loading="lazy" class="aspect-4/3 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
                     </div>
                 @endforeach
             </div>
@@ -130,7 +130,7 @@
 
             <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach (collect($values)->take(6) as $value)
-                    <div class="reveal reveal-up rounded-lg border border-white/10 bg-white/[0.03] p-5" style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
+                    <div class="reveal reveal-up rounded-lg border border-white/10 bg-white/3 p-5" style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
                         <div class="flex items-center gap-3">
                             <x-icon :name="$value['icon']" class="h-4.5 w-4.5 text-gold-300" />
                             <h3 class="font-display text-lg font-medium text-white">{{ $value['title'] }}</h3>
