@@ -60,11 +60,10 @@
                     <div class="w-64 rounded-lg border border-line bg-white p-2 shadow-xl">
                         @foreach ([
                             ['Company Profile', route('about.profile'), 'office', 'about.profile'],
-                            ['Vision', route('about.vision'), 'target', 'about.vision'],
-                            ['MD\'s Message', route('about.message'), 'quote', 'about.message'],
-                            ['Chairman\'s Message', route('about.chairman-message'), 'award', 'about.chairman-message'],
-                            ['Director\'s Message', route('about.director-message'), 'briefcase', 'about.director-message'],
                             ['Our Management', route('about.management'), 'users', 'about.management'],
+                            ['MD\'s Message', route('about.message'), 'quote', 'about.message'],
+                            ['Chairman\'s Message', route('about.chairman-message'), 'quote', 'about.chairman-message'],
+                            ['Director\'s Message', route('about.director-message'), 'quote', 'about.director-message'],
                             ['Sister Concern', route('about.sister-concern'), 'globe', 'about.sister-concern'],
                             ['Video', route('about.video'), 'play', 'about.video'],
                         ] as [$label, $href, $icon, $route])
@@ -158,11 +157,10 @@
                     <div class="flex flex-col gap-1 px-4 pb-4">
                         @foreach ([
                             ['Company Profile', route('about.profile'), 'about.profile'],
-                            ['Vision', route('about.vision'), 'about.vision'],
+                            ['Our Management', route('about.management'), 'about.management'],
                             ['MD\'s Message', route('about.message'), 'about.message'],
                             ['Chairman\'s Message', route('about.chairman-message'), 'about.chairman-message'],
                             ['Director\'s Message', route('about.director-message'), 'about.director-message'],
-                            ['Our Management', route('about.management'), 'about.management'],
                             ['Sister Concern', route('about.sister-concern'), 'about.sister-concern'],
                             ['Video', route('about.video'), 'about.video'],
                         ] as [$label, $href, $route])

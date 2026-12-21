@@ -14,7 +14,7 @@
         eyebrow="Quality assurance"
         current="Quality"
         subtitle="Quality is not a final inspection. It is a discipline we build into sampling, materials and production follow-up from day one."
-        image="images/capabilities/production.jpg"
+        image="images/office/office-27.jpeg"
     >
         <div class="mt-8 flex flex-wrap gap-3">
             <x-button :href="route('contact')" variant="gold" size="md">

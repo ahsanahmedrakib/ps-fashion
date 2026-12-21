@@ -43,7 +43,6 @@ class PageTest extends TestCase
     {
         $pages = [
             'about.profile' => 'Company Profile',
-            'about.vision' => 'Vision',
             'about.message' => 'MD\'s Message',
             'about.management' => 'Our Management',
             'about.sister-concern' => 'Sister Concern',

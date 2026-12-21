@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/about', [SiteController::class, 'about'])->name('about');
 Route::view('/about/company-profile', 'about.company-profile')->name('about.profile');
-Route::view('/about/vision', 'about.vision')->name('about.vision');
 Route::view('/about/md-message', 'about.message')->name('about.message');
 Route::view('/about/chairman-message', 'about.chairman-message')->name('about.chairman-message');
 Route::view('/about/director-message', 'about.director-message')->name('about.director-message');

@@ -10,11 +10,10 @@
 
         $pages = [
             ['Company Profile', 'The story, structure and standards behind the buying house.', route('about.profile'), 'office', '01'],
-            ['Vision', 'What we are building towards, and the commitments that guide us.', route('about.vision'), 'target', '02'],
-            ['MD\'s Message', 'A personal note on honesty, accountability and partnership.', route('about.message'), 'quote', '03'],
-            ['Our Management', 'The senior team that stays close to every account.', route('about.management'), 'users', '04'],
-            ['Sister Concern', 'Krishnachura Fashions Ltd. - our export-oriented knitwear factory.', route('about.sister-concern'), 'globe', '05'],
-            ['Video', 'A short film from inside our studio, showroom and supply chain.', route('about.video'), 'play', '06'],
+            ['MD\'s Message', 'A personal note on honesty, accountability and partnership.', route('about.message'), 'quote', '02'],
+            ['Our Management', 'The senior team that stays close to every account.', route('about.management'), 'users', '03'],
+            ['Sister Concern', 'Krishnachura Fashions Ltd. - our export-oriented knitwear factory.', route('about.sister-concern'), 'globe', '04'],
+            ['Video', 'A short film from inside our studio, showroom and supply chain.', route('about.video'), 'play', '05'],
         ];
     @endphp
 
@@ -150,13 +149,9 @@
                     <p class="mt-3 text-sm leading-relaxed text-white/55">
                         To be the most trusted buying office for brands that value quality, transparency and responsible production.
                     </p>
-                    <a href="{{ route('about.vision') }}" class="mt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.14em] text-gold-300 uppercase transition hover:text-gold-200">
-                        Explore our vision
-                        <x-icon name="arrow-right" class="h-4 w-4" />
-                    </a>
                 </div>
 
-                <div class="reveal reveal-up rounded-xl border border-gold-400/25 bg-gold-400/[0.06] p-7 sm:p-9" style="--reveal-delay: 80ms">
+                <div class="reveal reveal-up rounded-xl border border-gold-400/25 bg-gold-400/6 p-7 sm:p-9" style="--reveal-delay: 80ms">
                     <span class="grid h-11 w-11 place-items-center rounded-full bg-gold-400/15 text-gold-300">
                         <x-icon name="handshake" class="h-5 w-5" />
                     </span>
@@ -164,10 +159,6 @@
                     <p class="mt-3 text-sm leading-relaxed text-white/55">
                         To give every client the confidence of a local team in Bangladesh - combining design sensitivity, technical discipline and honest communication.
                     </p>
-                    <a href="{{ route('about.vision') }}" class="mt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.14em] text-gold-300 uppercase transition hover:text-gold-200">
-                        See our commitments
-                        <x-icon name="arrow-right" class="h-4 w-4" />
-                    </a>
                 </div>
             </div>
         </div>

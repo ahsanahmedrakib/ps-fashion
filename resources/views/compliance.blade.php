@@ -14,7 +14,7 @@
         eyebrow="Compliance"
         current="Compliance"
         subtitle="We believe your brand's values should not stop at the vendor gate. Our partner network is built on audited factories, fair treatment and transparent records."
-        image="images/about/factory.jpg"
+        image="images/office/office-25.jpeg"
     >
         <div class="mt-8 flex flex-wrap gap-3">
             <x-button :href="route('contact')" variant="gold" size="md">

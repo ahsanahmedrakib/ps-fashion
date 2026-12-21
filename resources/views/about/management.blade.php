@@ -35,9 +35,28 @@
                 </p>
             </div>
 
-            <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="reveal reveal-up mt-12 grid overflow-hidden rounded-xl border border-gold-400/25 bg-cream sm:grid-cols-[0.7fr_1.3fr]">
+                <div class="relative overflow-hidden bg-white">
+                    <img src="{{ asset('images/team/proshad-kumar-saha-md.jpeg') }}" alt="Proshad Kumar Saha, Managing Director of PS Fashion Avenue BD" loading="lazy" class="aspect-4/5 h-full w-full object-cover object-top">
+                    <div class="absolute inset-0 bg-linear-to-t from-brand-950/40 to-transparent"></div>
+                </div>
+                <div class="flex flex-col justify-center p-7 sm:p-9">
+                    <span class="eyebrow">Managing Director</span>
+                    <h3 class="mt-4 font-display text-2xl font-medium text-ink sm:text-3xl">Proshad Kumar Saha</h3>
+                    <p class="mt-1 text-[0.64rem] font-bold tracking-[0.12em] text-gold-600 uppercase">Managing Director · Dhaka, Bangladesh</p>
+                    <p class="mt-4 text-sm leading-relaxed text-slate-500">
+                        Sets the direction of the company and stays personally close to the accounts we take on. Final word on the standards we quote, the vendors we approve and how honestly we report back.
+                    </p>
+                    <a href="{{ route('about.message') }}" class="mt-5 inline-flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.12em] text-brand-800 uppercase transition hover:text-gold-600">
+                        Read the MD's message
+                        <x-icon name="arrow-right" class="h-4 w-4" />
+                    </a>
+                </div>
+            </article>
+
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
                 @foreach ($team as $member)
-                    <article class="reveal reveal-up overflow-hidden rounded-xl border border-line bg-cream" style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
+                    <article class="reveal reveal-up overflow-hidden rounded-xl border border-line bg-cream" style="--reveal-delay: {{ ($loop->index % 2) * 60 }}ms">
                         <div class="relative overflow-hidden bg-white">
                             @if ($member->image_url)
                                 <img src="{{ $member->image_url }}" alt="{{ $member->name }}, {{ $member->designation }}" loading="lazy" class="aspect-4/5 w-full object-cover object-top">
