@@ -55,7 +55,7 @@
     <section class="section bg-cream">
         <div class="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div class="reveal reveal-left">
-                <div class="grid grid-cols-5 gap-3">
+                <div class="grid grid-cols-5 gap-3" data-gallery="studio">
                     <div class="col-span-3 overflow-hidden rounded-sm">
                         <img src="{{ asset('images/capabilities/development.jpg') }}" alt="Product development process at PS Fashion Avenue BD" loading="lazy" class="aspect-3/4 w-full object-cover">
                     </div>
@@ -64,8 +64,8 @@
                             <img src="{{ asset('images/capabilities/showroom.jpg') }}" alt="Fabric and sample library" loading="lazy" class="aspect-square w-full object-cover">
                         </div>
                         <div class="flex flex-col justify-center rounded-sm bg-gold-400 p-4 text-brand-950">
-                            <p class="font-display text-3xl leading-none">{{ date('Y') - config('site.founded') }}+</p>
-                            <p class="mt-1.5 text-[0.6rem] font-bold tracking-[0.14em] uppercase opacity-70">Years of know-how</p>
+                            <p class="font-display text-3xl leading-none">{{ config('site.founded') }}</p>
+                            <p class="mt-1.5 text-[0.6rem] font-bold tracking-[0.14em] uppercase opacity-70">Sourcing since</p>
                         </div>
                     </div>
                 </div>

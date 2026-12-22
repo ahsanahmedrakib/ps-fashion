@@ -44,6 +44,10 @@
                     >
                         <div class="flex items-center gap-4">
                             <span class="font-display text-2xl text-gold-500">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            @php($serviceIcon = config('site.service_icons')[$service->title] ?? null)
+                            @if ($serviceIcon)
+                                <img src="{{ asset($serviceIcon) }}" alt="" loading="lazy" class="h-12 w-12 object-contain">
+                            @endif
                         </div>
 
                         <div>

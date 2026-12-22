@@ -258,7 +258,7 @@
                             <h3 class="font-display text-2xl font-medium text-ink">{{ $group['title'] }}</h3>
                             <p class="text-sm text-slate-500">{{ $group['description'] }}</p>
                         </div>
-                        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3" data-gallery="production">
                             @foreach ($group['images'] as $image)
                                 <figure class="group relative overflow-hidden rounded-sm">
                                     <img src="{{ asset($image[0]) }}" alt="{{ $image[1] }} at Krishnachura Fashions Ltd." loading="lazy" class="aspect-4/3 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
@@ -285,7 +285,7 @@
                 </p>
             </div>
 
-            <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-gallery="welfare">
                 @foreach ($welfareGallery as $image)
                     <figure class="reveal reveal-up group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ $loop->index * 60 }}ms">
                         <img src="{{ asset($image[0]) }}" alt="{{ $image[1] }} at Krishnachura Fashions Ltd." loading="lazy" class="aspect-square w-full object-cover transition duration-700 group-hover:scale-[1.04]">
@@ -500,7 +500,7 @@
                 <p class="text-sm font-semibold text-brand-800">Total: 810 pcs</p>
             </div>
 
-            <div class="reveal reveal-up mt-10 overflow-hidden rounded-xl border border-line">
+            <div class="reveal reveal-up mt-10 overflow-x-auto rounded-xl border border-line">
                 <table class="w-full text-left text-sm">
                     <thead class="bg-cream text-[0.62rem] font-bold tracking-[0.12em] text-slate-400 uppercase">
                         <tr>

@@ -34,6 +34,10 @@
                     your brand.
                 </h1>
 
+                <p class="mt-5 text-[0.7rem] font-bold tracking-[0.18em] text-gold-300/90 uppercase">
+                    {{ config('site.slogans.partner') }}
+                </p>
+
                 <p class="mt-6 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">
                     {{ $hero['description'] }}
                 </p>
@@ -102,7 +106,7 @@
                 </p>
 
                 <div class="mt-8 flex flex-wrap items-center gap-6">
-                    <x-button :href="route('about')" variant="primary" size="md">
+                    <x-button :href="route('about.profile')" variant="primary" size="md">
                         Our Company Profile
                         <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
                     </x-button>
@@ -162,7 +166,10 @@
                     >
                         <span class="number-badge mt-1 shrink-0 text-base">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                         <span class="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-line bg-white">
-                            @if ($service->cover_url)
+                            @php($serviceIcon = config('site.service_icons')[$service->title] ?? null)
+                            @if ($serviceIcon)
+                                <img src="{{ asset($serviceIcon) }}" alt="" loading="lazy" class="h-full w-full object-contain p-1 transition duration-500 group-hover:scale-105">
+                            @elseif ($service->cover_url)
                                 <img src="{{ $service->cover_url }}" alt="" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                             @endif
                         </span>
@@ -214,6 +221,14 @@
                                     class="h-full w-full object-cover"
                                 >
                             @endif
+                            @if ($product->cover_url_2)
+                                <img
+                                    src="{{ $product->cover_url_2 }}"
+                                    alt=""
+                                    loading="lazy"
+                                    class="product-hover-img absolute inset-0 h-full w-full object-cover"
+                                >
+                            @endif
                             <div class="absolute inset-0 bg-linear-to-t from-brand-950/80 via-brand-950/5 to-transparent"></div>
                             <span class="absolute top-3 left-3 font-display text-sm text-white/80">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <span class="product-arrow absolute top-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-brand-900 backdrop-blur">
@@ -263,9 +278,7 @@
                 <div class="mt-8 space-y-6">
                     @foreach ($differentiators as $item)
                         <div class="flex gap-4">
-                            <span class="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-gold-600 shadow-sm">
-                                <x-icon :name="$item['icon']" class="h-5 w-5" />
-                            </span>
+                            <img src="{{ asset($item['logo']) }}" alt="" loading="lazy" class="mt-0.5 h-12 w-12 shrink-0 object-contain">
                             <div>
                                 <h3 class="font-display text-lg font-medium text-ink">{{ $item['title'] }}</h3>
                                 <p class="mt-1 text-sm leading-relaxed text-slate-500">{{ $item['description'] }}</p>

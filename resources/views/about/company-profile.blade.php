@@ -9,11 +9,11 @@
         $values = collect(config('site.values'))->take(3);
 
         $milestones = [
-            ['2011', 'Founded in Dhaka', 'PS Fashion Avenue BD opens as a small buying office serving European knitwear buyers.'],
-            ['2015', 'Design studio added', 'In-house trend research, tech packs and sampling bring product development closer to the client.'],
-            ['2018', 'Dedicated QC team', 'Independent inspection and lab-testing coordination are introduced across every programme.'],
-            ['2021', 'Compliance programme', 'A structured audit and traceability framework is rolled out across the vendor network.'],
-            ['2024', '18 export markets', 'The team now supports brands across Europe, North America, Australia and Japan.'],
+            ['2026', 'Founded in Dhaka', 'PS Fashion Avenue BD is established as an apparel buying house headquartered in Uttara, Dhaka.'],
+            ['12+', 'Professionals on the team', 'Merchandising, design, quality and compliance specialists with experience from globally renowned brands.'],
+            ['100+', 'Manufacturer network', 'More than a hundred reliable manufacturers across knit, woven, sweater, home textile and accessories.'],
+            ['7+', 'Global brands served', 'Walmart, Sonae, Peacock, H&M, Zara, Mango and Marks & Spencer, among others.'],
+            ['6', 'Product categories', 'Knit garments, woven garments, denim, sweater, home textile and accessories.'],
         ];
 
         $structure = [
@@ -42,8 +42,8 @@
                 </div>
                 <div class="absolute -right-4 -bottom-4 h-28 w-28 rounded-sm border border-gold-400/50"></div>
                 <div class="absolute bottom-6 left-6 rounded-sm bg-brand-950/90 px-4 py-3 text-white backdrop-blur">
-                    <p class="font-display text-2xl leading-none text-gold-300">{{ date('Y') - config('site.founded') }}+</p>
-                    <p class="mt-1 text-[0.58rem] font-bold tracking-[0.14em] text-white/50 uppercase">Years in sourcing</p>
+                    <p class="font-display text-2xl leading-none text-gold-300">{{ config('site.founded') }}</p>
+                    <p class="mt-1 text-[0.58rem] font-bold tracking-[0.14em] text-white/50 uppercase">Sourcing since</p>
                 </div>
             </div>
 
@@ -84,8 +84,8 @@
         <div class="pointer-events-none absolute inset-0 pattern-grid opacity-60"></div>
         <div class="shell relative section">
             <div class="reveal reveal-up max-w-2xl">
-                <span class="eyebrow eyebrow-light">Milestones</span>
-                <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-white sm:text-4xl">A steady build, year by year.</h2>
+                <span class="eyebrow eyebrow-light">At a glance</span>
+                <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-white sm:text-4xl">The company behind your programme.</h2>
             </div>
 
             <div class="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
@@ -157,6 +157,39 @@
                             <p class="mt-1 text-sm leading-relaxed text-slate-500">{{ $value['description'] }}</p>
                         </div>
                     </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Office gallery --}}
+    <section class="section bg-cream">
+        <div class="shell">
+            <div class="reveal reveal-up flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-2xl">
+                    <span class="eyebrow">Our office</span>
+                    <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">
+                        Where the work happens.
+                    </h2>
+                    <p class="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
+                        Our Uttara office brings merchandising, design, quality and compliance under one roof.
+                    </p>
+                </div>
+                <x-button :href="route('contact')" variant="outline" size="md" class="shrink-0">
+                    Visit us
+                    <x-icon name="arrow-right" class="h-4 w-4" />
+                </x-button>
+            </div>
+
+            <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-gallery="office">
+                @foreach ([
+                    'showroom-table.jpeg', 'workstations.jpeg', 'office-17.jpeg', 'lounge-garment-racks.png',
+                    'desks.jpeg', 'office-7.jpeg', 'meeting-table.jpeg', 'sample-room-table.jpeg',
+                    'office-meeting-room.png',
+                ] as $image)
+                    <figure class="reveal reveal-up group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ ($loop->index % 4) * 50 }}ms">
+                        <img src="{{ asset('images/office/'.$image) }}" alt="Inside the PS Fashion Avenue BD office in Uttara, Dhaka" loading="lazy" class="aspect-4/3 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                    </figure>
                 @endforeach
             </div>
         </div>

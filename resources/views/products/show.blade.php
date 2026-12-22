@@ -55,89 +55,91 @@
 
     {{-- Overview --}}
     <section class="section paper-texture">
-        <div class="shell grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-            <div class="reveal reveal-left">
-                <button type="button" data-gallery-open="{{ $previewIndex }}" class="group relative block w-full overflow-hidden rounded-sm bg-paper-deep text-left" aria-label="Preview {{ $product->name }} images">
-                    @if ($previewImage)
-                        <img src="{{ $previewImage }}" alt="{{ $product->name }} sourced by {{ config('site.name') }}" class="aspect-5/4 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+        <div class="shell">
+            <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+                <div class="reveal reveal-left">
+                    <button type="button" data-gallery-open="{{ $previewIndex }}" class="group relative block w-full overflow-hidden rounded-sm bg-paper-deep text-left" aria-label="Preview {{ $product->name }} images">
+                        @if ($previewImage)
+                            <img src="{{ $previewImage }}" alt="{{ $product->name }} sourced by {{ config('site.name') }}" class="aspect-5/4 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                        @endif
+                        <span class="pointer-events-none absolute inset-0 bg-linear-to-t from-brand-950/30 to-transparent"></span>
+                        <span class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[0.6rem] font-bold tracking-[0.14em] text-brand-900 uppercase backdrop-blur">
+                            <x-icon name="image" class="h-3.5 w-3.5" />
+                            Preview
+                        </span>
+                    </button>
+
+                    <div class="mt-5 grid grid-cols-2 gap-3">
+                        <div class="rounded-sm border border-line bg-cream p-5">
+                            <p class="text-[0.6rem] font-bold tracking-[0.14em] text-gold-600 uppercase">Category</p>
+                            <p class="mt-1.5 font-display text-lg text-brand-900">{{ $product->name }}</p>
+                        </div>
+                        <div class="rounded-sm border border-line bg-cream p-5">
+                            <p class="text-[0.6rem] font-bold tracking-[0.14em] text-gold-600 uppercase">Sourcing office</p>
+                            <p class="mt-1.5 font-display text-lg text-brand-900">Dhaka, Bangladesh</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-right">
+                    <span class="eyebrow">Category overview</span>
+                    <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">
+                        Product understanding, not just order taking.
+                    </h2>
+
+                    @foreach ($product->overviewParagraphs() as $paragraph)
+                        <p class="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">{{ $paragraph }}</p>
+                    @endforeach
+
+                    @if ($children)
+                        <div class="mt-7">
+                            <p class="text-[0.64rem] font-bold tracking-[0.14em] text-slate-400 uppercase">What we develop</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                @foreach ($children as $child)
+                                    <span class="rounded-full border border-line bg-white px-3 py-1.5 text-[0.7rem] font-semibold text-brand-700">{{ $child }}</span>
+                                @endforeach
+                            </div>
+                        </div>
                     @endif
-                    <span class="pointer-events-none absolute inset-0 bg-linear-to-t from-brand-950/30 to-transparent"></span>
-                    <span class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[0.6rem] font-bold tracking-[0.14em] text-brand-900 uppercase backdrop-blur">
-                        <x-icon name="image" class="h-3.5 w-3.5" />
-                        Preview
-                    </span>
-                </button>
 
-                <div class="mt-5 grid grid-cols-2 gap-3">
-                    <div class="rounded-sm border border-line bg-cream p-5">
-                        <p class="text-[0.6rem] font-bold tracking-[0.14em] text-gold-600 uppercase">Category</p>
-                        <p class="mt-1.5 font-display text-lg text-brand-900">{{ $product->name }}</p>
-                    </div>
-                    <div class="rounded-sm border border-line bg-cream p-5">
-                        <p class="text-[0.6rem] font-bold tracking-[0.14em] text-gold-600 uppercase">Sourcing office</p>
-                        <p class="mt-1.5 font-display text-lg text-brand-900">Dhaka, Bangladesh</p>
+                    @if ($highlights)
+                        <div class="mt-7">
+                            <p class="text-[0.64rem] font-bold tracking-[0.14em] text-slate-400 uppercase">Category capabilities</p>
+                            <ul class="mt-3 space-y-2.5">
+                                @foreach ($highlights as $highlight)
+                                    <li class="flex items-start gap-2.5 text-sm text-slate-500">
+                                        <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold-50 text-gold-600">
+                                            <x-icon name="check" class="h-3 w-3" />
+                                        </span>
+                                        {{ $highlight }}
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <x-button :href="route('contact')" variant="primary" size="md">
+                            Request a quote
+                            <x-icon name="arrow-right" class="h-4 w-4" />
+                        </x-button>
+                        <x-button :href="route('quality')" variant="outline" size="md">Quality approach</x-button>
                     </div>
                 </div>
-
-                @if ($product->images->isNotEmpty())
-                    <div class="mt-8">
-                        <p class="text-[0.64rem] font-bold tracking-[0.14em] text-slate-400 uppercase">From the gallery</p>
-                        <div class="mt-3 grid grid-cols-3 gap-2.5">
-                            @foreach ($product->images as $image)
-                                <button type="button" data-gallery-open="{{ $galleryOffset + $loop->index }}" class="group/img block overflow-hidden rounded-sm bg-paper-deep" aria-label="Preview gallery image {{ $loop->iteration }}">
-                                    <img src="{{ $image->url }}" alt="{{ $product->name }} gallery image {{ $loop->iteration }}" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover/img:scale-105">
-                                </button>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
             </div>
 
-            <div class="reveal reveal-right">
-                <span class="eyebrow">Category overview</span>
-                <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">
-                    Product understanding, not just order taking.
-                </h2>
-
-                @foreach ($product->overviewParagraphs() as $paragraph)
-                    <p class="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">{{ $paragraph }}</p>
-                @endforeach
-
-                @if ($children)
-                    <div class="mt-7">
-                        <p class="text-[0.64rem] font-bold tracking-[0.14em] text-slate-400 uppercase">What we develop</p>
-                        <div class="mt-3 flex flex-wrap gap-2">
-                            @foreach ($children as $child)
-                                <span class="rounded-full border border-line bg-white px-3 py-1.5 text-[0.7rem] font-semibold text-brand-700">{{ $child }}</span>
-                            @endforeach
-                        </div>
+            @if ($product->images->isNotEmpty())
+                <div class="mt-14">
+                    <p class="text-[0.64rem] font-bold tracking-[0.14em] text-slate-400 uppercase">From the gallery</p>
+                    <div class="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
+                        @foreach ($product->images as $image)
+                            <button type="button" data-gallery-open="{{ $galleryOffset + $loop->index }}" class="group/img block overflow-hidden rounded-sm bg-paper-deep" aria-label="Preview gallery image {{ $loop->iteration }}">
+                                <img src="{{ $image->url }}" alt="{{ $product->name }} gallery image {{ $loop->iteration }}" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover/img:scale-105">
+                            </button>
+                        @endforeach
                     </div>
-                @endif
-
-                @if ($highlights)
-                    <div class="mt-7">
-                        <p class="text-[0.64rem] font-bold tracking-[0.14em] text-slate-400 uppercase">Category capabilities</p>
-                        <ul class="mt-3 space-y-2.5">
-                            @foreach ($highlights as $highlight)
-                                <li class="flex items-start gap-2.5 text-sm text-slate-500">
-                                    <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold-50 text-gold-600">
-                                        <x-icon name="check" class="h-3 w-3" />
-                                    </span>
-                                    {{ $highlight }}
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <x-button :href="route('contact')" variant="primary" size="md">
-                        Request a quote
-                        <x-icon name="arrow-right" class="h-4 w-4" />
-                    </x-button>
-                    <x-button :href="route('quality')" variant="outline" size="md">Quality approach</x-button>
                 </div>
-            </div>
+            @endif
         </div>
     </section>
 

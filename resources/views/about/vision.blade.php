@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Vision & Mission | '.config('site.name'))
-@section('meta_description', 'Our vision is to make apparel sourcing feel human again - combining design sensitivity, technical discipline and honest communication for global fashion brands.')
+@section('meta_description', 'Our vision is to be the most dependable sourcing & manufacturing partner for apparel buyers - PS Fashion Avenue BD, an apparel buying house in Dhaka, Bangladesh.')
 
 @section('content')
     @php
@@ -45,7 +45,7 @@
                     </span>
                     <h3 class="mt-5 font-display text-2xl font-medium text-ink">Our vision</h3>
                     <p class="mt-3 text-sm leading-relaxed text-slate-500">
-                        To be the most trusted buying office for brands that value quality, transparency and responsible production - known for solving problems quietly and delivering on every promise.
+                        To be the most dependable sourcing & manufacturing partner for apparel buyers.
                     </p>
                 </div>
 
@@ -55,7 +55,7 @@
                     </span>
                     <h3 class="mt-5 font-display text-2xl font-medium text-white">Our mission</h3>
                     <p class="mt-3 text-sm leading-relaxed text-white/55">
-                        To give every client the confidence of a local team on the ground in Bangladesh - combining design sensitivity, technical discipline and honest communication in everything we do.
+                        To facilitate the sourcing of superior quality garments at competitive prices while ensuring ethical and sustainable practices.
                     </p>
                 </div>
             </div>

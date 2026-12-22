@@ -328,4 +328,91 @@ document.addEventListener('DOMContentLoaded', () => {
             window.scrollTo({ top: offset, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         }, 120);
     }
+
+    const galleries = document.querySelectorAll('[data-gallery]');
+
+    if (galleries.length > 0) {
+        const arrow = (path) =>
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="${path}"/></svg>`;
+
+        const lightbox = document.createElement('div');
+        lightbox.className = 'fixed inset-0 z-80 hidden items-center justify-center bg-brand-950/95 p-4 backdrop-blur-sm';
+        lightbox.setAttribute('role', 'dialog');
+        lightbox.setAttribute('aria-modal', 'true');
+        lightbox.setAttribute('aria-label', 'Image preview');
+        lightbox.innerHTML = `
+            <button type="button" data-lightbox-close class="absolute top-5 right-5 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20" aria-label="Close preview">${arrow('M6 6l12 12M18 6 6 18')}</button>
+            <button type="button" data-lightbox-prev class="absolute left-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:left-6" aria-label="Previous image">${arrow('M20 12H5m0 0 6-6m-6 6 6 6')}</button>
+            <figure class="w-full max-w-5xl">
+                <img data-lightbox-image src="" alt="" class="mx-auto max-h-[82vh] w-auto max-w-full rounded-sm object-contain">
+                <figcaption data-lightbox-counter class="mt-4 text-center text-[0.68rem] font-bold tracking-[0.18em] text-white/60 uppercase"></figcaption>
+            </figure>
+            <button type="button" data-lightbox-next class="absolute right-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:right-6" aria-label="Next image">${arrow('M4 12h15m0 0-6-6m6 6-6 6')}</button>`;
+        document.body.appendChild(lightbox);
+
+        const imageElement = lightbox.querySelector('[data-lightbox-image]');
+        const counterElement = lightbox.querySelector('[data-lightbox-counter]');
+        const prevButton = lightbox.querySelector('[data-lightbox-prev]');
+        const nextButton = lightbox.querySelector('[data-lightbox-next]');
+        let items = [];
+        let index = 0;
+
+        const render = () => {
+            imageElement.src = items[index].src;
+            imageElement.alt = items[index].alt || '';
+            counterElement.textContent = `${index + 1} / ${items.length}`;
+            const multiple = items.length > 1;
+            prevButton.classList.toggle('hidden', !multiple);
+            nextButton.classList.toggle('hidden', !multiple);
+        };
+
+        const move = (direction) => {
+            index = (index + direction + items.length) % items.length;
+            render();
+        };
+
+        const close = () => {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+        };
+
+        const open = (galleryItems, startIndex) => {
+            items = galleryItems;
+            index = startIndex;
+            render();
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        lightbox.querySelector('[data-lightbox-close]').addEventListener('click', close);
+        prevButton.addEventListener('click', () => move(-1));
+        nextButton.addEventListener('click', () => move(1));
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) {
+                close();
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (lightbox.classList.contains('hidden')) {
+                return;
+            }
+
+            if (event.key === 'Escape') close();
+            if (event.key === 'ArrowLeft') move(-1);
+            if (event.key === 'ArrowRight') move(1);
+        });
+
+        galleries.forEach((gallery) => {
+            const images = Array.from(gallery.querySelectorAll('img'));
+
+            images.forEach((image, imageIndex) => {
+                image.classList.add('cursor-zoom-in');
+                image.addEventListener('click', () => {
+                    open(images.map((item) => ({ src: item.currentSrc || item.src, alt: item.alt })), imageIndex);
+                });
+            });
+        });
+    }
 });

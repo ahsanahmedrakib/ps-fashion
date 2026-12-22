@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Product Gallery | '.config('site.name'))
-@section('meta_description', 'Explore the product categories sourced and developed by PS Fashion Avenue BD: knitwear, wovenwear, sweater, home textile, leather goods, denim, activewear, kidswear and more.')
+@section('meta_description', 'Explore the product categories sourced and developed by PS Fashion Avenue BD: knit garments, woven garments, denim, sweater, home textile and accessories.')
 
 @section('content')
     @php
@@ -37,6 +37,9 @@
                     <p class="mt-5 text-sm leading-relaxed text-slate-500 sm:text-base">
                         Each category has its own page - with the fabrics we work with, typical order sizes and how we develop the product. Choose a category to explore it properly.
                     </p>
+                    <p class="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
+                        Through our comprehensive services, we produce a wide range of garments, including knit, woven, sweater, and home textiles, tailored to every lifestyle with precision and care.
+                    </p>
                 </div>
                 <x-button :href="route('contact')" variant="outline" size="md" class="shrink-0">
                     Discuss your range
@@ -64,6 +67,37 @@
                         </span>
                     </div>
                 </a>
+            </div>
+        </div>
+    </section>
+
+    {{-- Collections --}}
+    <section class="section bg-cream">
+        <div class="shell">
+            <div class="reveal reveal-up max-w-2xl">
+                <span class="eyebrow">Our collections</span>
+                <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">
+                    Every collection, every item.
+                </h2>
+                <p class="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
+                    Men's, women's, kids', home textile, uniform and accessories - the full range we develop and source.
+                </p>
+            </div>
+
+            <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                @foreach (config('site.collections') as $collection)
+                    <div class="reveal reveal-up rounded-xl border border-line bg-cream p-6" style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
+                        <div class="flex items-center justify-between gap-3">
+                            <h3 class="font-display text-xl font-medium text-ink">{{ $collection['name'] }}</h3>
+                            <span class="text-[0.62rem] font-bold tracking-[0.12em] text-slate-400 uppercase">{{ count($collection['items']) }} items</span>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            @foreach ($collection['items'] as $item)
+                                <span class="rounded-full border border-line bg-white px-2.5 py-1 text-[0.66rem] font-semibold text-brand-700">{{ $item }}</span>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>

@@ -54,7 +54,13 @@
                 </div>
             </article>
 
-            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <div class="mt-10 flex items-center gap-4">
+                <span class="h-px flex-1 bg-line"></span>
+                <span class="text-[0.64rem] font-bold tracking-[0.18em] text-slate-400 uppercase">Senior Management</span>
+                <span class="h-px flex-1 bg-line"></span>
+            </div>
+
+            <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($team as $member)
                     <article class="reveal reveal-up overflow-hidden rounded-xl border border-line bg-cream" style="--reveal-delay: {{ ($loop->index % 2) * 60 }}ms">
                         <div class="relative overflow-hidden bg-white">

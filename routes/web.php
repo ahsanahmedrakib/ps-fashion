@@ -14,7 +14,6 @@ Route::view('/about/chairman-message', 'about.chairman-message')->name('about.ch
 Route::view('/about/director-message', 'about.director-message')->name('about.director-message');
 Route::get('/about/management', [SiteController::class, 'management'])->name('about.management');
 Route::view('/about/sister-concern', 'about.sister-concern')->name('about.sister-concern');
-Route::view('/about/video', 'about.video')->name('about.video');
 Route::get('/services', [SiteController::class, 'services'])->name('services');
 Route::get('/products', [ProductController::class, 'index'])->name('products');
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');

@@ -16,7 +16,7 @@
     <div class="grid gap-5 sm:grid-cols-[1fr_8rem]">
         <div>
             <label for="title" class="mb-2 block text-xs font-semibold text-brand-800">Title <span class="text-ember-500">*</span></label>
-            <input type="text" id="title" name="title" value="{{ old('title', $service->title) }}" required class="field @error('title') field-error @enderror" placeholder="e.g. Apparel Sourcing">
+            <input type="text" id="title" name="title" value="{{ old('title', $service->title) }}" required class="field @error('title') field-error @enderror" placeholder="e.g. Manufacturer Sourcing">
             @error('title') <p class="mt-1.5 text-xs text-ember-600">{{ $message }}</p> @enderror
         </div>
         <div>

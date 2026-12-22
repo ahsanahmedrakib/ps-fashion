@@ -724,6 +724,15 @@
     transform: scale(1.07);
 }
 
+.product-hover-img {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.product-card:hover .product-hover-img {
+    opacity: 1;
+}
+
 .product-card .product-arrow {
     transition:
         transform 0.35s ease,

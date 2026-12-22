@@ -76,12 +76,15 @@
                 </p>
             </div>
 
-            <div class="mt-9 grid grid-cols-2 gap-3 lg:grid-cols-3">
+            <div class="mt-9 grid grid-cols-2 gap-3 lg:grid-cols-3" data-gallery="career">
                 @foreach (['office-11', 'office-12', 'office-13', 'office-14', 'office-15', 'office-16'] as $image)
                     <div class="reveal reveal-up group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
                         <img src="{{ asset('images/office/'.$image.'.jpeg') }}" alt="Inside the PS Fashion Avenue office in Dhaka" loading="lazy" class="aspect-4/3 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
                     </div>
                 @endforeach
+                <div class="reveal reveal-up group relative overflow-hidden rounded-sm">
+                    <img src="{{ asset('images/factory-gallery/stock-team-meeting.jpg') }}" alt="A sourcing team planning session" loading="lazy" class="aspect-4/3 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                </div>
             </div>
         </div>
     </section>

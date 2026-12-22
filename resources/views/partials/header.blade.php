@@ -65,7 +65,6 @@
                             ['Chairman\'s Message', route('about.chairman-message'), 'quote', 'about.chairman-message'],
                             ['Director\'s Message', route('about.director-message'), 'quote', 'about.director-message'],
                             ['Sister Concern', route('about.sister-concern'), 'globe', 'about.sister-concern'],
-                            ['Video', route('about.video'), 'play', 'about.video'],
                         ] as [$label, $href, $icon, $route])
                             <a href="{{ $href }}" class="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-[0.78rem] font-medium transition hover:bg-paper hover:text-brand-900 {{ request()->routeIs($route) ? 'bg-paper text-brand-900' : 'text-brand-600' }}">
                                 <x-icon :name="$icon" class="h-4 w-4 text-gold-500" />
@@ -121,7 +120,7 @@
             <a href="{{ route('quality') }}" class="{{ $navLink }} {{ request()->routeIs('quality') ? $navActive : $navIdle }}">Quality</a>
             <a href="{{ route('compliance') }}" class="{{ $navLink }} {{ request()->routeIs('compliance') ? $navActive : $navIdle }}">Compliance</a>
             <a href="{{ route('innovation') }}" class="{{ $navLink }} {{ request()->routeIs('innovation') ? $navActive : $navIdle }}">Innovation</a>
-            <a href="{{ route('career') }}" class="{{ $navLink }} {{ request()->routeIs('career') ? $navActive : $navIdle }}">Career</a>
+            {{-- <a href="{{ route('career') }}" class="{{ $navLink }} {{ request()->routeIs('career') ? $navActive : $navIdle }}">Career</a> --}}
             <a href="{{ route('contact') }}" class="{{ $navLink }} {{ request()->routeIs('contact') ? $navActive : $navIdle }}">Contact</a>
         </nav>
 
@@ -151,7 +150,7 @@
 
                 <details class="group mt-1 rounded-md bg-white/70">
                     <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-brand-800 [&::-webkit-details-marker]:hidden">
-                        <span>About Us</span>
+                        <a href="{{ route('about') }}" class="flex-1">About Us</a>
                         <x-icon name="chevron-down" class="h-4 w-4 text-gold-600 transition group-open:rotate-180" />
                     </summary>
                     <div class="flex flex-col gap-1 px-4 pb-4">
@@ -162,7 +161,6 @@
                             ['Chairman\'s Message', route('about.chairman-message'), 'about.chairman-message'],
                             ['Director\'s Message', route('about.director-message'), 'about.director-message'],
                             ['Sister Concern', route('about.sister-concern'), 'about.sister-concern'],
-                            ['Video', route('about.video'), 'about.video'],
                         ] as [$label, $href, $route])
                             <a href="{{ $href }}" class="rounded-sm px-3 py-2 text-xs font-medium {{ request()->routeIs($route) ? 'bg-paper text-brand-900' : 'bg-white text-brand-600' }}">{{ $label }}</a>
                         @endforeach
@@ -173,7 +171,7 @@
 
                 <details class="group mt-1 rounded-md bg-white/70">
                     <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-brand-800 [&::-webkit-details-marker]:hidden">
-                        <span>Product Gallery</span>
+                        <a href="{{ route('products') }}" class="flex-1">Product Gallery</a>
                         <x-icon name="chevron-down" class="h-4 w-4 text-gold-600 transition group-open:rotate-180" />
                     </summary>
                     <div class="flex flex-col gap-1 px-4 pb-4">
@@ -187,7 +185,7 @@
                     ['Quality', route('quality'), 'quality'],
                     ['Compliance', route('compliance'), 'compliance'],
                     ['Innovation', route('innovation'), 'innovation'],
-                    ['Career', route('career'), 'career'],
+                    {{-- ['Career', route('career'), 'career'], --}}
                     ['Contact', route('contact'), 'contact'],
                 ] as [$label, $href, $route])
                     <a href="{{ $href }}" class="mt-1 rounded-md px-4 py-3 text-sm font-semibold {{ request()->routeIs($route) ? 'bg-white text-brand-900' : 'text-brand-700' }}">{{ $label }}</a>

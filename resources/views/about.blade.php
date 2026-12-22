@@ -13,7 +13,6 @@
             ['MD\'s Message', 'A personal note on honesty, accountability and partnership.', route('about.message'), 'quote', '02'],
             ['Our Management', 'The senior team that stays close to every account.', route('about.management'), 'users', '03'],
             ['Sister Concern', 'Krishnachura Fashions Ltd. - our export-oriented knitwear factory.', route('about.sister-concern'), 'globe', '04'],
-            ['Video', 'A short film from inside our studio, showroom and supply chain.', route('about.video'), 'play', '05'],
         ];
     @endphp
 
@@ -37,7 +36,7 @@
     <section class="section paper-texture">
         <div class="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div class="reveal reveal-left relative">
-                <div class="grid grid-cols-5 gap-3">
+                <div class="grid grid-cols-5 gap-3" data-gallery="about">
                     <div class="col-span-3 overflow-hidden rounded-sm">
                         <img src="{{ asset('images/office/office-5.jpeg') }}" alt="The PS Fashion Avenue merchandising team at work in the office" loading="lazy" class="aspect-3/4 w-full object-cover">
                     </div>
@@ -46,8 +45,8 @@
                             <img src="{{ asset('images/office/office-6.jpeg') }}" alt="Daily work inside the PS Fashion Avenue office" loading="lazy" class="aspect-square w-full object-cover">
                         </div>
                         <div class="flex flex-col justify-center rounded-sm bg-brand-950 p-4 text-white">
-                            <p class="font-display text-3xl leading-none text-gold-300">{{ date('Y') - config('site.founded') }}+</p>
-                            <p class="mt-1.5 text-[0.6rem] font-bold tracking-[0.14em] text-white/50 uppercase">Years of sourcing</p>
+                            <p class="font-display text-3xl leading-none text-gold-300">{{ config('site.founded') }}</p>
+                            <p class="mt-1.5 text-[0.6rem] font-bold tracking-[0.14em] text-white/50 uppercase">Sourcing since</p>
                         </div>
                     </div>
                 </div>
@@ -66,6 +65,12 @@
                 </p>
                 <p class="mt-4 text-sm leading-relaxed text-slate-500">
                     Merchandising, design, product development, quality and logistics sit under one roof - so you get fewer handoffs, clearer communication and a partner accountable from first sketch to final shipment.
+                </p>
+                <p class="mt-4 text-sm leading-relaxed text-slate-500">
+                    Founded in {{ config('site.founded') }} and headquartered in Dhaka, Bangladesh, {{ config('site.name') }} is a leading apparel buying house, offering complete sourcing and manufacturing coordination solutions for global garment buyers.
+                </p>
+                <p class="mt-4 text-sm leading-relaxed text-slate-500">
+                    Our team of over 12 professionals brings extensive experience gained from serving globally renowned brands such as Walmart, Sonae, Peacock, H&M, Zara, Mango, Marks & Spencer. Our extensive supplier network, comprising more than a hundred reliable manufacturers, enables us to deliver consistent quality, timely production, and competitive pricing.
                 </p>
 
                 <div class="mt-7 grid grid-cols-2 gap-4 border-t border-line pt-6">
@@ -92,6 +97,51 @@
         </div>
     </section>
 
+    {{-- Brand expertise --}}
+    <section class="section bg-white">
+        <div class="shell">
+            <div class="reveal reveal-up max-w-2xl">
+                <span class="eyebrow">Brand expertise</span>
+                <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">
+                    &ldquo;Our team brings extensive experience gained from serving globally renowned brands&rdquo;
+                </h2>
+            </div>
+
+            <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                @foreach ([
+                    ['decathlon.png', 'Decathlon'],
+                    ['dynafit.png', 'Dynafit'],
+                    ['gap.png', 'GAP'],
+                    ['george.png', 'George'],
+                    ['h-m.png', 'H&M'],
+                    ['inditext.png', 'Inditex'],
+                    ['kmart.png', 'Kmart'],
+                    ['levis.png', "Levi's"],
+                    ['lidl.png', 'Lidl'],
+                    ['m-and-s.png', 'M&S'],
+                    ['mango.png', 'Mango'],
+                    ['next.png', 'Next'],
+                    ['peacock.png', 'Peacock'],
+                    ['pp.png', 'Peak Performance'],
+                    ['primark.png', 'Primark'],
+                    ['rfe.png', 'REWE Far East'],
+                    ['sainsburys.png', "Sainsbury's"],
+                    ['signet.png', 'Signet'],
+                    ['sonae.png', 'Sonae'],
+                    ['target.png', 'Target'],
+                    ['th.png', 'Tommy Hilfiger'],
+                    ['vbd.png', 'Vertbaudet'],
+                    ['walmart.png', 'Walmart'],
+                ] as [$file, $name])
+                    <div class="reveal reveal-up flex flex-col items-center justify-center rounded-lg border border-line bg-white px-3 py-6 text-center" style="--reveal-delay: {{ ($loop->index % 6) * 50 }}ms">
+                        <img src="{{ asset('images/brands/'.$file) }}" alt="{{ $name }}" loading="lazy" class="h-20 w-auto object-contain sm:h-24">
+                        <p class="mt-3 text-[0.68rem] leading-tight font-semibold text-brand-700">{{ $name }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     {{-- Explore --}}
     <section class="section bg-cream">
         <div class="shell">
@@ -106,6 +156,11 @@
                     Talk to our team
                     <x-icon name="arrow-right" class="h-4 w-4" />
                 </x-button>
+            </div>
+
+            <div class="reveal reveal-up mt-10 overflow-hidden rounded-xl border border-line bg-white">
+                <img src="{{ asset('images/cover/models-all-ages.png') }}" alt="{{ config('site.name') }} apparel {{ config('site.slogans.audience') }}" loading="lazy" class="h-60 w-full object-contain p-4 sm:h-72 sm:p-6">
+                <p class="border-t border-line px-6 py-3 text-center text-[0.64rem] font-bold tracking-[0.18em] text-gold-600 uppercase">{{ config('site.slogans.audience') }}</p>
             </div>
 
             <div class="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
@@ -147,7 +202,7 @@
                     </span>
                     <h3 class="mt-5 font-display text-2xl font-medium text-white">Our vision</h3>
                     <p class="mt-3 text-sm leading-relaxed text-white/55">
-                        To be the most trusted buying office for brands that value quality, transparency and responsible production.
+                        To be the most dependable sourcing & manufacturing partner for apparel buyers.
                     </p>
                 </div>
 
@@ -157,7 +212,7 @@
                     </span>
                     <h3 class="mt-5 font-display text-2xl font-medium text-white">Our mission</h3>
                     <p class="mt-3 text-sm leading-relaxed text-white/55">
-                        To give every client the confidence of a local team in Bangladesh - combining design sensitivity, technical discipline and honest communication.
+                        To facilitate the sourcing of superior quality garments at competitive prices while ensuring ethical and sustainable practices.
                     </p>
                 </div>
             </div>
@@ -200,10 +255,10 @@
         </div>
     </section>
 
-    {{-- Sister concern & film --}}
+    {{-- Sister concern --}}
     <section class="section bg-cream">
-        <div class="shell grid gap-5 lg:grid-cols-2">
-            <a href="{{ route('about.sister-concern') }}" class="reveal reveal-up group relative overflow-hidden rounded-2xl">
+        <div class="shell">
+            <a href="{{ route('about.sister-concern') }}" class="reveal reveal-up group relative block overflow-hidden rounded-2xl">
                 <img src="{{ asset('images/sister-concern/factory-building.jpg') }}" alt="Krishnachura Fashions Ltd. factory building" loading="lazy" class="h-85 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
                 <div class="absolute inset-0 bg-linear-to-t from-brand-950/90 via-brand-950/40 to-transparent"></div>
                 <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
@@ -212,19 +267,6 @@
                     <span class="mt-4 inline-flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.14em] text-gold-300 uppercase">
                         Explore the factory
                         <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
-                    </span>
-                </div>
-            </a>
-
-            <a href="{{ route('about.video') }}" class="reveal reveal-up group relative overflow-hidden rounded-2xl" style="--reveal-delay: 80ms">
-                <img src="{{ asset('images/capabilities/showroom.jpg') }}" alt="Inside the PS Fashion Avenue showroom" loading="lazy" class="h-85 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
-                <div class="absolute inset-0 bg-linear-to-t from-brand-950/90 via-brand-950/40 to-transparent"></div>
-                <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
-                    <span class="eyebrow eyebrow-light">Company film</span>
-                    <h2 class="mt-3 font-display text-2xl font-medium text-white sm:text-3xl">See how a collection comes together.</h2>
-                    <span class="mt-4 inline-flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.14em] text-gold-300 uppercase">
-                        Watch the film
-                        <x-icon name="play" class="h-4 w-4" />
                     </span>
                 </div>
             </a>

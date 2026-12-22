@@ -46,7 +46,6 @@ class PageTest extends TestCase
             'about.message' => 'MD\'s Message',
             'about.management' => 'Our Management',
             'about.sister-concern' => 'Sister Concern',
-            'about.video' => 'Video',
         ];
 
         foreach ($pages as $route => $heading) {
@@ -62,7 +61,8 @@ class PageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Our services');
-        $response->assertSee('Apparel Sourcing');
+        $response->assertSee('Manufacturer Sourcing');
+        $response->assertSee('Quality Assurance');
     }
 
     public function test_products_page_lists_every_product_category(): void

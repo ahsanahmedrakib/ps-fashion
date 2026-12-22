@@ -41,6 +41,7 @@
                     <span class="eyebrow">Get in touch</span>
                     <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">We would love to hear from you.</h2>
                     <p class="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">Reach out with a tech pack, a target price or just an idea. Our sourcing team typically replies within one business day.</p>
+                    <p class="mt-2 font-display text-lg italic text-brand-700">We would be happy to reply!</p>
 
                     <div class="mt-8 space-y-3">
                         <a href="mailto:{{ config('site.email') }}" class="group flex items-start gap-4 rounded-xl border border-line bg-cream p-5 transition hover:border-gold-300">
@@ -50,6 +51,16 @@
                             <span>
                                 <span class="block text-[0.62rem] font-bold tracking-[0.14em] text-gold-600 uppercase">Email us</span>
                                 <span class="mt-1 block break-all text-sm font-semibold text-brand-800">{{ config('site.email') }}</span>
+                            </span>
+                        </a>
+
+                        <a href="{{ config('site.website') }}" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-4 rounded-xl border border-line bg-cream p-5 transition hover:border-gold-300">
+                            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-gold-600 shadow-sm transition group-hover:bg-gold-400 group-hover:text-brand-950">
+                                <x-icon name="globe" class="h-5 w-5" />
+                            </span>
+                            <span>
+                                <span class="block text-[0.62rem] font-bold tracking-[0.14em] text-gold-600 uppercase">Website</span>
+                                <span class="mt-1 block break-all text-sm font-semibold text-brand-800">{{ str_replace(['https://', 'http://'], '', config('site.website')) }}</span>
                             </span>
                         </a>
 
@@ -217,7 +228,7 @@
                 </div>
             </div>
 
-            <div class="reveal reveal-up mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div class="reveal reveal-up mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3" data-gallery="contact">
                 @foreach (['office-18', 'office-19', 'office-20'] as $image)
                     <div class="group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ $loop->index * 60 }}ms">
                         <img src="{{ asset('images/office/'.$image.'.jpeg') }}" alt="Inside the PS Fashion Avenue sourcing office in Dhaka" loading="lazy" class="aspect-4/3 w-full object-cover transition duration-700 group-hover:scale-[1.04]">

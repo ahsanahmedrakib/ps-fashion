@@ -15,6 +15,15 @@
                 class="h-full w-full object-cover"
             >
         @endif
+        @if ($product->cover_url_2)
+            <img
+                src="{{ $product->cover_url_2 }}"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="product-hover-img absolute inset-0 h-full w-full object-cover"
+            >
+        @endif
         <div class="absolute inset-0 bg-linear-to-t from-brand-950/75 via-brand-950/5 to-transparent"></div>
 
         <span class="absolute top-3 left-3 font-display text-sm text-white/80">

@@ -18,6 +18,10 @@
                         {{ config('site.description') }}
                     </p>
 
+                    <p class="mt-3 text-[0.62rem] font-bold tracking-[0.16em] text-gold-300/80 uppercase">
+                        {{ config('site.slogans.lifestyle') }}
+                    </p>
+
                     <div class="mt-6 flex items-center gap-2">
                         @foreach (config('site.socials') as $social)
                             <a href="{{ $social['url'] }}" aria-label="{{ $social['name'] }}"
@@ -63,6 +67,10 @@
                             <x-icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
                             {{ config('site.phone') }}
                         </a>
+                        <a href="{{ config('site.website') }}" target="_blank" rel="noopener noreferrer" class="flex items-start gap-2.5 transition hover:text-white">
+                            <x-icon name="globe" class="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
+                            {{ str_replace(['https://', 'http://'], '', config('site.website')) }}
+                        </a>
                         <p class="flex items-start gap-2.5">
                             <x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
                             {{ $headOffice['address'] }}
@@ -78,6 +86,7 @@
 
         <div class="shell flex flex-col gap-3 py-5 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {{ date('Y') }} {{ rtrim(config('site.name'), '.') }}. All rights reserved. <a href="{{ route('admin.login') }}" class="ml-1 transition hover:text-white">Admin</a></p>
+            <p class="tracking-[0.08em] uppercase">{{ config('site.slogans.audience') }} · {{ config('site.slogans.manufacturing') }}</p>
             <p>
                 Design &amp; Development by <a href="https://bct.com.bd" target="_blank" class="font-semibold text-gold-300/80 transition hover:text-gold-300">Bismillah Computer &amp; Technology</a>
             </p>

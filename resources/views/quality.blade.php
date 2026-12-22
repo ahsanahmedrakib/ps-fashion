@@ -85,6 +85,32 @@
         </div>
     </section>
 
+    {{-- Factory visits --}}
+    <section class="section paper-texture">
+        <div class="shell">
+            <div class="reveal reveal-up max-w-2xl">
+                <span class="eyebrow">Factory visits</span>
+                <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">
+                    Seen first-hand, not on a list.
+                </h2>
+                <p class="mt-4 text-sm leading-relaxed text-slate-500 sm:text-base">
+                    Our team visits the factories we work with - walking the floors, meeting the people and checking the lines behind every order.
+                </p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-gallery="factory">
+                @foreach ([
+                    'factory-visit-group.jpeg', 'sewing-floor.jpeg', 'production-machines.jpeg',
+                    'fabric-inspection.jpeg', 'factory-visit-sign.jpeg', 'factory-visit-team.jpeg',
+                ] as $image)
+                    <figure class="reveal reveal-up group relative overflow-hidden rounded-sm" style="--reveal-delay: {{ ($loop->index % 4) * 50 }}ms">
+                        <img src="{{ asset('images/factory-gallery/'.$image) }}" alt="Factory floor visit by the PS Fashion Avenue BD team" loading="lazy" class="aspect-4/3 w-full object-cover transition duration-700 group-hover:scale-[1.04]">
+                    </figure>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     <section class="section-sm bg-cream">
         <div class="shell">
             <div class="reveal reveal-up rounded-xl border border-line bg-paper p-6 sm:p-8">
