@@ -61,7 +61,7 @@
             </div>
 
             <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($team as $member)
+                @foreach ($team->where('designation', '!=', 'Managing Director') as $member)
                     <article class="reveal reveal-up overflow-hidden rounded-xl border border-line bg-cream" style="--reveal-delay: {{ ($loop->index % 2) * 60 }}ms">
                         <div class="relative overflow-hidden bg-white">
                             @if ($member->image_url)

@@ -398,6 +398,14 @@ return [
 
     'management' => [
         [
+            'name' => 'Proshad Kumar Saha',
+            'role' => 'Managing Director',
+            'initials' => 'PS',
+            'image' => 'images/team/proshad-kumar-saha-md.jpeg',
+            'focus' => 'Company direction, standards and client trust',
+            'bio' => 'Sets the direction of the company and stays personally close to every account - the final word on the standards we quote and how honestly we report back.',
+        ],
+        [
             'name' => 'Nondita Saha',
             'role' => 'Chairman',
             'initials' => 'NS',

@@ -34,9 +34,21 @@ class PageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('About PS Fashion Avenue BD');
-        $response->assertSee('Explore about us');
-        $response->assertSee('Our vision');
         $response->assertSee('Our management');
+        $response->assertDontSee('Explore about us');
+    }
+
+    public function test_company_profile_page_shows_explore_and_vision_sections(): void
+    {
+        $response = $this->get(route('about.profile'));
+
+        $response->assertOk();
+        $response->assertSee('Brand expertise');
+        $response->assertSee('Explore us');
+        $response->assertSee('Chairman\'s Message');
+        $response->assertSee('Director\'s Message');
+        $response->assertSee('Our vision');
+        $response->assertSee('Standards you can reference.');
     }
 
     public function test_about_subpages_are_displayed(): void

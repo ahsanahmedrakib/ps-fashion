@@ -7,13 +7,6 @@
     @php
         $stats = config('site.stats');
         $certifications = config('site.certifications');
-
-        $pages = [
-            ['Company Profile', 'The story, structure and standards behind the buying house.', route('about.profile'), 'office', '01'],
-            ['MD\'s Message', 'A personal note on honesty, accountability and partnership.', route('about.message'), 'quote', '02'],
-            ['Our Management', 'The senior team that stays close to every account.', route('about.management'), 'users', '03'],
-            ['Sister Concern', 'Krishnachura Fashions Ltd. - our export-oriented knitwear factory.', route('about.sister-concern'), 'globe', '04'],
-        ];
     @endphp
 
     <x-page-hero
@@ -97,128 +90,6 @@
         </div>
     </section>
 
-    {{-- Brand expertise --}}
-    <section class="section bg-white">
-        <div class="shell">
-            <div class="reveal reveal-up max-w-2xl">
-                <span class="eyebrow">Brand expertise</span>
-                <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">
-                    &ldquo;Our team brings extensive experience gained from serving globally renowned brands&rdquo;
-                </h2>
-            </div>
-
-            <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                @foreach ([
-                    ['decathlon.png', 'Decathlon'],
-                    ['dynafit.png', 'Dynafit'],
-                    ['gap.png', 'GAP'],
-                    ['george.png', 'George'],
-                    ['h-m.png', 'H&M'],
-                    ['inditext.png', 'Inditex'],
-                    ['kmart.png', 'Kmart'],
-                    ['levis.png', "Levi's"],
-                    ['lidl.png', 'Lidl'],
-                    ['m-and-s.png', 'M&S'],
-                    ['mango.png', 'Mango'],
-                    ['next.png', 'Next'],
-                    ['peacock.png', 'Peacock'],
-                    ['pp.png', 'Peak Performance'],
-                    ['primark.png', 'Primark'],
-                    ['rfe.png', 'REWE Far East'],
-                    ['sainsburys.png', "Sainsbury's"],
-                    ['signet.png', 'Signet'],
-                    ['sonae.png', 'Sonae'],
-                    ['target.png', 'Target'],
-                    ['th.png', 'Tommy Hilfiger'],
-                    ['vbd.png', 'Vertbaudet'],
-                    ['walmart.png', 'Walmart'],
-                ] as [$file, $name])
-                    <div class="reveal reveal-up flex flex-col items-center justify-center rounded-lg border border-line bg-white px-3 py-6 text-center" style="--reveal-delay: {{ ($loop->index % 6) * 50 }}ms">
-                        <img src="{{ asset('images/brands/'.$file) }}" alt="{{ $name }}" loading="lazy" class="h-20 w-auto object-contain sm:h-24">
-                        <p class="mt-3 text-[0.68rem] leading-tight font-semibold text-brand-700">{{ $name }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- Explore --}}
-    <section class="section bg-cream">
-        <div class="shell">
-            <div class="reveal reveal-up flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                <div class="max-w-2xl">
-                    <span class="eyebrow">Explore about us</span>
-                    <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-4xl">
-                        The people, principles and units behind the work.
-                    </h2>
-                </div>
-                <x-button :href="route('contact')" variant="outline" size="md" class="shrink-0">
-                    Talk to our team
-                    <x-icon name="arrow-right" class="h-4 w-4" />
-                </x-button>
-            </div>
-
-            <div class="reveal reveal-up mt-10 overflow-hidden rounded-xl border border-line bg-white">
-                <img src="{{ asset('images/cover/models-all-ages.png') }}" alt="{{ config('site.name') }} apparel {{ config('site.slogans.audience') }}" loading="lazy" class="h-60 w-full object-contain p-4 sm:h-72 sm:p-6">
-                <p class="border-t border-line px-6 py-3 text-center text-[0.64rem] font-bold tracking-[0.18em] text-gold-600 uppercase">{{ config('site.slogans.audience') }}</p>
-            </div>
-
-            <div class="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
-                @foreach ($pages as [$label, $description, $href, $icon, $number])
-                    <a href="{{ $href }}" class="reveal reveal-up group flex flex-col bg-cream p-7 transition hover:bg-white" style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
-                        <div class="flex items-center justify-between">
-                            <span class="grid h-11 w-11 place-items-center rounded-full bg-white text-gold-600 shadow-sm transition group-hover:bg-gold-400 group-hover:text-brand-950">
-                                <x-icon :name="$icon" class="h-5 w-5" />
-                            </span>
-                            <span class="font-display text-sm text-slate-300">{{ $number }}</span>
-                        </div>
-                        <h3 class="mt-6 font-display text-xl font-medium text-ink">{{ $label }}</h3>
-                        <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500">{{ $description }}</p>
-                        <span class="mt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.14em] text-gold-600 uppercase">
-                            Read more
-                            <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
-                        </span>
-                    </a>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- Vision teaser --}}
-    <section class="relative overflow-hidden bg-brand-950">
-        <div class="pointer-events-none absolute inset-0 pattern-grid opacity-60"></div>
-        <div class="shell relative section">
-            <div class="reveal reveal-up mx-auto max-w-2xl text-center">
-                <span class="eyebrow eyebrow-light justify-center">Vision & mission</span>
-                <h2 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.9rem]">
-                    To make sourcing feel human again.
-                </h2>
-            </div>
-
-            <div class="mt-12 grid gap-5 lg:grid-cols-2">
-                <div class="reveal reveal-up rounded-xl border border-white/10 bg-white/3 p-7 sm:p-9">
-                    <span class="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-gold-300">
-                        <x-icon name="target" class="h-5 w-5" />
-                    </span>
-                    <h3 class="mt-5 font-display text-2xl font-medium text-white">Our vision</h3>
-                    <p class="mt-3 text-sm leading-relaxed text-white/55">
-                        To be the most dependable sourcing & manufacturing partner for apparel buyers.
-                    </p>
-                </div>
-
-                <div class="reveal reveal-up rounded-xl border border-gold-400/25 bg-gold-400/6 p-7 sm:p-9" style="--reveal-delay: 80ms">
-                    <span class="grid h-11 w-11 place-items-center rounded-full bg-gold-400/15 text-gold-300">
-                        <x-icon name="handshake" class="h-5 w-5" />
-                    </span>
-                    <h3 class="mt-5 font-display text-2xl font-medium text-white">Our mission</h3>
-                    <p class="mt-3 text-sm leading-relaxed text-white/55">
-                        To facilitate the sourcing of superior quality garments at competitive prices while ensuring ethical and sustainable practices.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     {{-- Management teaser --}}
     <section class="section paper-texture">
         <div class="shell">
@@ -235,7 +106,7 @@
                 </x-button>
             </div>
 
-            <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($management as $member)
                     <div class="reveal reveal-up overflow-hidden rounded-xl border border-line bg-cream text-center" style="--reveal-delay: {{ $loop->index * 60 }}ms">
                         @if ($member->image_url)

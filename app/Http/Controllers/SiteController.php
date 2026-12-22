@@ -24,7 +24,7 @@ class SiteController extends Controller
     public function about(): View
     {
         return view('about', [
-            'management' => TeamMember::query()->orderBy('sort_order')->orderBy('id')->take(4)->get(),
+            'management' => TeamMember::query()->orderBy('sort_order')->orderBy('id')->take(5)->get(),
         ]);
     }
 
